@@ -5,7 +5,7 @@
  * Is there a newer NetHack Modern?  See fxupdate.h.
  *
  * GitHub says which release is the latest at
- *   https://api.github.com/repos/TheMetabee/NethackModern/releases/latest
+ *   https://api.github.com/repos/TheMetabee/NethackModernRebalance/releases/latest
  * as JSON, of which only the tag, the name and the notes are read.  The
  * request is a plain GET with a User-Agent naming the game and its
  * version, nothing about the player.
@@ -64,9 +64,9 @@
 #include "monocypher/monocypher-ed25519.h"
 
 #define FXU_API_URL \
-    "https://api.github.com/repos/TheMetabee/NethackModern/releases/latest"
-#define FXU_PAGE_URL "https://github.com/TheMetabee/NethackModern/releases"
-#define FXU_STATE_FILE "nethackmodern-update.txt"
+    "https://api.github.com/repos/TheMetabee/NethackModernRebalance/releases/latest"
+#define FXU_PAGE_URL "https://github.com/TheMetabee/NethackModernRebalance/releases"
+#define FXU_STATE_FILE "nethackmodern-rebalance-update.txt"
 #define FXU_DAY (24L * 60L * 60L)
 #define FXU_MAXREPLY (4L * 1024L * 1024L) /* far more than a reply needs */
 #define FXU_WRAP 72                       /* the notes' line length */
@@ -1577,9 +1577,10 @@ fxu_job_fetch(const char *path)
 
 #define FXU_ZIP_TOP "NethackModernW"   /* the folder inside the zip */
 #define FXU_OLD_LIST "nethackmodern-update-old.txt"
-#define FXU_WORK "NetHackModern-update" /* in the temp folder */
+#define FXU_WORK "NetHackModernRebalance-update" /* in the temp folder */
 
-/* where downloads are kept until installed: %TEMP%\NetHackModern-update\ */
+/* where downloads are kept until installed:
+   %TEMP%\NetHackModernRebalance-update\ */
 static int
 fxu_workdir(char *buf, size_t sz)
 {
@@ -1713,7 +1714,7 @@ fxu_players(const char *rel)
 {
     static const char *const mine[] = {
         "record", "logfile", "xlogfile", "livelog", "perm", "sysconf",
-        ".nethackrc", "nethackmodern.rc", "nethackmodern-update.txt",
+        ".nethackrc", "nethackmodern.rc", "nethackmodern-rebalance-update.txt",
         FXU_OLD_LIST, 0
     };
     int i;
