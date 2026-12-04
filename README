@@ -1,115 +1,15 @@
-         NetHack 5.0.1 rebalanced toward 3.6.7
+         NetHack Modern Rebalance
 
 
 This is an unofficial fork of NetHack, made for playtesting.  It is not
 a release of NetHack and is not made or supported by the NetHack DevTeam.
 
-
-Why this fork exists
---------------------
-
-NetHack 5.0 changed a number of things about how the game plays.  This
-fork takes the 5.0 code and scales some of those changes back, so that
-play feels more like NetHack 3.6.7.
-
-It is not a copy of 3.6.7.  Only the changes listed below have been
-altered; everything else behaves as in 5.0.
-
-The aim is to playtest these changes.  Some of them may later be proposed
-to the official game.
-
-
-What is different from NetHack 5.0
-----------------------------------
-
-Wishes
-  - Wands of wishing start with 1 to 3 charges and recharge up to 3.
-  - Orcus-town no longer has a guaranteed magic lamp or magic marker.
-  - Vlad's throne is an ordinary throne.
-  - Picking up the Amulet of Yendor no longer grants a wish.
-
-Monsters
-  - Riders, shopkeepers, priests and quest leaders cannot break boulders.
-  - Monsters with nowhere to move no longer use escape items.
-  - Spellcasters choose their spells as in 3.6.7, which means fewer
-    summonings.  What each spell does is unchanged from 5.0.
-  - Monsters do not loot containers or go out of their way to take them.
-  - Conflict works while you are invisible.  The charisma check remains.
-  - Exploding spheres have the 3.6.7 effects, but keep the 3x3 blast.
-  - Covetous monsters retreat to the same stairs as in 3.6.7.
-  - Pets do not become invisible from eating a stalker corpse.
-
-Hero and items
-  - HP regeneration works as in 3.6.7.  Restful sleep gives no extra HP.
-    Healing is faster than in 5.0 later in the game and slower at the
-    first few levels.
-  - Sacrifice gifts work as in 3.6.7, and sacrificing can raise Luck
-    above the value of the corpse.
-  - Excalibur is as easy to get for non-Knights as for Knights.
-  - No early supply chests or guaranteed food on the Mines branch level.
-  - Potion odds and prices are those of 3.6.7.
-
-Levels and display
-  - Special levels are never flipped.
-  - Magic mapping and clairvoyance clear old "remembered, unseen
-    creature" markers.
-
-Themed rooms are kept.
-
-
-Playtesting
------------
-
-Download a build from this repository's Releases page and unpack it into
-a new folder.
-
-  Windows: run NetHackW.exe (tiles) or NetHack.exe (text).  Saves, bones
-  and scores stay in that folder.
-
-  Linux (x86_64): run ./play.sh.  It needs the ncurses and libuuid
-  libraries.  Saves, bones and scores stay in that folder, but your
-  ~/.nethackrc is shared with any other NetHack you have.
-
-Please start a new game.  Saved games and bones files from other builds
-can carry over behaviour that this fork changes.
-
-Report problems on this repository, not to the NetHack DevTeam.  Please
-include what you did, what happened, what you expected, and the output of
-#version.
-
-
-Building the packages
----------------------
-
-Run these from the top of the source tree.  Each writes its package to
-packaging/out.
-
-  Windows, with Visual Studio 2022 (the build downloads pdcursesmod the
-  first time):
-
-      .\packaging\package-windows.ps1
-
-  Linux, with gcc, make, groff and the ncurses and uuid development files:
-
-      sh packaging/package-linux.sh
-
-For other platforms, follow the instructions in sys/*/Install.* or
-sys/unix/NewInstall.unx.  The changes have been playtested only on
-Windows.
-
-
-Source, license and changes
----------------------------
-
-Based on the official NetHack-5.0 branch at commit d418ff5ff:
-    https://github.com/NetHack/NetHack
+Read README.md for what it is, how it differs from NetHack 5.0, how to
+play and how to build it.
 
 NetHack is distributed under the NetHack General Public License.  Read the
 file "license" in the "dat" subdirectory.  This fork is distributed under
 the same terms, with no warranty.
-
-Files in this fork were changed from the official source in December 2026.
-The git history records each change and its date.
 
 The official NetHack project is at https://www.nethack.org/
 

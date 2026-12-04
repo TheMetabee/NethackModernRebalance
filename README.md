@@ -1,13 +1,21 @@
-# NetHack Modern
+# NetHack Modern Rebalance
 
 <img width="3227" height="1825" alt="image" src="https://github.com/user-attachments/assets/13bf635f-0137-4cbe-af8b-fea718783347" />
 
-NetHack Modern is a fork of **NetHack 5.0** that changes how the game
-looks and sounds, on Windows and Linux. It adds a dark interface,
-floating damage numbers, health bars, animations, particle effects,
-lighting, and a full set of sound effects and level ambience. **The game
-itself is unchanged.** Every rule, monster, item and random roll is
-vanilla NetHack 5.0, and your saves are ordinary 5.0 saves.
+NetHack Modern Rebalance is an unofficial fork of NetHack that does two
+things:
+
+- **It looks and sounds new.** It carries everything in
+  [NetHack Modern](https://github.com/TheMetabee/NethackModern): a dark
+  interface, floating damage numbers, health bars, animations, particle
+  effects, lighting and a full set of sounds.
+- **It plays more like NetHack 3.6.7.** NetHack 5.0 changed a number of
+  things about how the game plays. This fork takes the 5.0 code and
+  scales some of those changes back. See
+  [Gameplay changes](#gameplay-changes).
+
+It is not a copy of 3.6.7: only the listed rules differ from 5.0. If you
+want the new look with unchanged 5.0 rules, use NetHack Modern instead.
 
 It comes in two windows that look and play alike:
 
@@ -16,28 +24,20 @@ It comes in two windows that look and play alike:
 - **NetHackW** (`NetHackW.exe`, Windows only), NetHack's own Windows
   tiles interface, restyled.
 
-Each addition has its own option, so you can turn off any of them and get
-back the look of stock NetHack.
+The console `NetHack.exe` has the gameplay changes too.
 
-**Not a variant, but not stock NetHack either.** NetHack Modern changes
-NetHack's source code: it adds small hooks that tell the interface what
-just happened (a hit, a miss, a spell, a death). Those hooks only
-report; they don't change any rules. So it isn't a variant in the sense
-of SLASH'EM or EvilHack, which play differently. Think of it as NetHack
-5.0 with a new coat of paint.
+The title screen shows the NetHack version the build is based on and the
+tag of the rules in it, such as `playtest-1`.
 
-**Not an official release.** NetHack Modern is not an official NetHack
-release and is not affiliated with or endorsed by the NetHack DevTeam.
-Please report problems with it here, not to the DevTeam.
-
-> The NetHack DevTeam's own README, which covers NetHack 5.0 itself, is
-
-> still in this repository as [`README`](README).
+**Not an official release.** This is a variant for playtesting. It is not
+made, supported or endorsed by the NetHack DevTeam. Please report
+problems with it here, not to the DevTeam.
 
 ---
 
 ## Contents
 
+- [Gameplay changes](#gameplay-changes)
 - [Status and plans](#status-and-plans)
 - [What stays the same](#what-stays-the-same)
 - [What's new](#whats-new)
@@ -50,9 +50,56 @@ Please report problems with it here, not to the DevTeam.
 
 ---
 
+## Gameplay changes
+
+These are the differences from NetHack 5.0.
+
+**Wishes**
+
+- Wands of wishing start with 1 to 3 charges and recharge up to 3.
+- Orcus-town has no guaranteed magic lamp or magic marker.
+- Vlad's throne is an ordinary throne.
+- Picking up the Amulet of Yendor grants no wish.
+
+**Monsters**
+
+- Riders, shopkeepers, priests and quest leaders cannot break boulders.
+- Monsters with nowhere to move do not use escape items.
+- Spellcasters choose spells as in 3.6.7, which means fewer summonings.
+  What each spell does is unchanged from 5.0.
+- Monsters do not loot containers or go out of their way to take them.
+- Conflict works while you are invisible. The charisma check remains.
+- Exploding spheres have their 3.6.7 effects but keep the 3x3 blast.
+- Covetous monsters retreat to the same stairs as in 3.6.7.
+- Pets do not become invisible from eating a stalker corpse.
+
+**Hero and items**
+
+- HP regeneration works as in 3.6.7: faster than 5.0 later in the game,
+  slower at the first few levels. Restful sleep gives no extra HP.
+- Sacrifice gifts work as in 3.6.7, and sacrificing can raise Luck above
+  the value of the corpse.
+- Excalibur is as easy to get for non-Knights as for Knights.
+- No early supply chests or guaranteed food on the Mines branch level.
+- Potion odds and prices are those of 3.6.7.
+
+**Levels and display**
+
+- Special levels are never flipped.
+- Magic mapping and clairvoyance clear old "remembered, unseen creature"
+  markers.
+
+Themed rooms are kept.
+
+**Please start a new game.** Saved games and bones files from other
+builds can carry over behaviour that this fork changes.
+
+---
+
 ## Status and plans
 
-NetHack Modern is a work in progress. It changes as it goes: features
+The gameplay changes are being playtested, and any of them may change.
+The interface is NetHack Modern's, which is also a work in progress: features
 get adjusted, rough edges get fixed and new ideas get added along the
 way, so expect each release to look and sound a little different from
 the last.
@@ -82,20 +129,21 @@ and design notes.
 feels slow, or you have an idea for what to add next, please open a
 GitHub issue. I appreciate every bug report and suggestion.
 
-Contributions as pull requests are welcome too. I'll do my best to pick
-what fits this modern take on NetHack: changes that make it look, sound
-and feel better while the game underneath stays vanilla.
+Useful gameplay reports say what you did, what happened, what you
+expected and the output of `#version`. Interface changes belong in
+NetHack Modern, which this fork merges from.
 
 ---
 
 ## What stays the same
 
-- **The rules.** Nothing NetHack Modern adds changes game state or uses
-  the random number generator. A game plays out exactly as it would in
-  NetHack 5.0.
-- **Saves.** The save format is unchanged. The one extra flag, which
-  tells magical sleep apart from paralysis so the right effect shows,
-  uses a bit the save file already had spare.
+- **The rules, as far as the interface goes.** Nothing the new look and
+  sound add changes game state or uses the random number generator. The
+  rule differences are only those under
+  [Gameplay changes](#gameplay-changes).
+- **The save format.** It is NetHack 5.0's. A save still carries some
+  rules with it, such as the potion odds, so don't move saves between
+  this and another build.
 - **What you know.** Effects only show what the hero can already see or
   sense. A monster's hidden speed, a disguised mimic or an unseen
   summoning get no effect. Messages you've hidden with `MSGTYPE` make no
@@ -107,10 +155,9 @@ and feel better while the game underneath stays vanilla.
   running animation at once. Running, travel and count-prefixed commands
   skip the per-step animation, and damage is added up into one number.
   When nothing is moving, the map redraws just as stock NetHack does.
-- **Other interfaces.** The tty, curses and other ports build and play as
-  before. All the visual work is in the SDL window and NetHackW. The
-  console `NetHack.exe` is stock; in the Linux build the terminal game
-  looks stock but plays the new sounds.
+- **Other interfaces.** The tty, curses and other ports build as before
+  and look stock. All the visual work is in the SDL window and NetHackW;
+  in the Linux build the terminal game plays the new sounds.
 
 ## What's new
 
@@ -325,23 +372,26 @@ a low drone and a cold wind. Turn it off with the `fx_death_music` option.
 
 ## Playing
 
-Download the release for your system from the releases page.
+Download the release for your system from this repository's releases
+page.
 
 **Windows:** unpack the zip anywhere and run **`NetHackSDL.exe`** (the
 SDL window) or **`NetHackW.exe`** (NetHackW). Both use the same saves
-and settings, so you can switch between them. Keep everything else in
+and settings, so you can switch between them. Saves, bones, scores and
+`sysconf` are kept in `NetHackRebalance` folders, apart from other NetHack
+builds. Keep everything else in
 the folder next to the exe: the `sounds` folder, the SDL DLLs, and
 `tiles.bmp` and `splash_art.png`, which the SDL window reads.
 
 **Linux:** make the AppImage executable and run it:
 
 ```
-chmod +x NetHackModern-v*-x86_64.AppImage
-./NetHackModern-v*-x86_64.AppImage
+chmod +x NetHackModernRebalance-v*-x86_64.AppImage
+./NetHackModernRebalance-v*-x86_64.AppImage
 ```
 
 It opens the SDL window. Saves, scores and the `sysconf` file live in
-`~/.local/share/nethackmodern` (set `NETHACKMODERN_DIR` to use another
+`~/.local/share/nethackmodern-rebalance` (set `NETHACKMODERN_DIR` to use another
 folder). Your config file is `~/.nethackrc` as usual. With no desktop to
 open a window on, it falls back to the terminal game.
 
@@ -368,7 +418,8 @@ its key, so it doubles as a key reference.
 
 Any `fx_` option you change while playing, from the menu bar or the
 full options menu (`m O`), is saved to **`nethackmodern.rc`**. It sits
-beside your own NetHack config file (on Windows normally in
+beside your own NetHack config file, both shared with NetHack Modern and
+5.0 (on Windows normally in
 `%USERPROFILE%\NetHack\`; on Linux in your home folder, beside
 `.nethackrc`) and is read after it. Your own config file is never
 touched. To go back to your own settings, delete a line from that file,
@@ -411,7 +462,7 @@ Every addition has an option, under `fx_` names in the full options list
 | `fx_death_music` | on | a mournful tune when your hero dies |
 | `fx_hide_inventory` | off | keep the inventory side panel hidden |
 | `fx_action_buttons` | on | buttons for what can be done here, above the panel |
-| `fx_check_updates` | on | look for a newer NetHack Modern once a day, on the title screen (Help > Check for updates works either way) |
+| `fx_check_updates` | on | look for a newer NetHack Modern Rebalance once a day, on the title screen (Help > Check for updates works either way) |
 
 These are for the SDL window only:
 
@@ -464,9 +515,9 @@ workload.
    ```
 
    It also makes the release zip,
-   `vspackage\NetHackModern-v<version>-windows-x64.zip`, named for the
+   `vspackage\NetHackModernRebalance-v<version>-windows-x64.zip`, named for the
    version in `include\fx.h` (`MODERN_VERSION_STRING`), with everything
-   under a `NethackModernW` folder
+   under a `NethackModernRebalanceW` folder
    (`sys\windows\vs\package\make-release-zip.ps1`).
 
 4. Close the game before rebuilding, or the linker can't replace the exe.
@@ -496,10 +547,10 @@ stays off the repository. Each release has these four files:
 
 | File | Made by |
 |---|---|
-| `NetHackModern-v<version>-windows-x64.zip` | the `package` build |
-| `NetHackModern-v<version>-windows-x64.zip.minisig` | `sys\windows\vs\package\sign-release.ps1` (asks for the password) |
-| `NetHackModern-v<version>-x86_64.AppImage` | `modern-linux`, on the version tag |
-| `NetHackModern-v<version>-x86_64.AppImage.minisig` | `modern-linux`, with the `MINISIGN_KEY` and `MINISIGN_PASSWORD` secrets |
+| `NetHackModernRebalance-v<version>-windows-x64.zip` | the `package` build |
+| `NetHackModernRebalance-v<version>-windows-x64.zip.minisig` | `sys\windows\vs\package\sign-release.ps1` (asks for the password) |
+| `NetHackModernRebalance-v<version>-x86_64.AppImage` | `modern-linux`, on the version tag |
+| `NetHackModernRebalance-v<version>-x86_64.AppImage.minisig` | `modern-linux`, with the `MINISIGN_KEY` and `MINISIGN_PASSWORD` secrets |
 
 Pushing a version tag makes a draft release with the AppImage and its
 signature attached; add the zip, its signature and the notes, then
@@ -510,7 +561,7 @@ publish.
 For testing, `scripts\wizard.cmd` starts the build in wizard (debug) mode
 as the player "wizard". It also writes every presentation event to
 `vsbinary\fxlog.txt`. Wizard mode needs `WIZARDS=*` (or your user name) in
-the sysconf file, normally `C:\ProgramData\NetHack\5.0\sysconf`.
+the sysconf file, normally `C:\ProgramData\NetHackRebalance\5.0\sysconf`.
 
 Setting the environment variable `NETHACK_FXLOG=<file>` logs the same
 events with any interface.
@@ -579,7 +630,13 @@ fx_spell(x, y, spell_or_zap_type)
 
 ## Changes to NetHack's own files
 
-NetHack Modern keeps its edits to DevTeam files small, usually one
+The gameplay changes come from the `rebalance-toward-3.6` branch of
+[this NetHack fork](https://github.com/TheMetabee/NetHack), based on
+upstream commit `d418ff5ff`. The git history records each change and its
+date. When that branch gets a new tag, merge it here and update
+`REBALANCE_TAG` in `include/fx.h`.
+
+For the interface, NetHack Modern keeps its edits to DevTeam files small, usually one
 `fx_*()` call at each hook site, so DevTeam fixes merge in cleanly
 (`git fetch upstream && git merge upstream/NetHack-5.0`). Apart from the
 new files above, it changes:
@@ -610,8 +667,9 @@ new files above, it changes:
 ## Credits and licences
 
 - **NetHack** is by the NetHack DevTeam and is released under the
-  [NetHack General Public License](dat/license). NetHack Modern is
-  released under the same licence.
+  [NetHack General Public License](dat/license). NetHack Modern
+  Rebalance is distributed under the same licence, with no warranty. Its
+  files were changed from the official source in 2026.
 - **Sounds:** every file is credited in
   [`sound/modern/attributions.txt`](sound/modern/attributions.txt),
   which also ships in the release's `sounds` folder. They come from:
