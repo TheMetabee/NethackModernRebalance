@@ -248,8 +248,10 @@ magic_map_background(coordxy x, coordxy y, int show)
         else if (lev->typ == CORR && glyph == cmap_to_glyph(S_litcorr))
             glyph = cmap_to_glyph(S_corr);
     }
+    /* remembered objects and traps are kept, but a stale 'I' is not */
     if (svl.level.flags.hero_memory
-        && (glyph_is_unexplored(lev->glyph) || glyph_is_cmap(lev->glyph)))
+        && (glyph_is_unexplored(lev->glyph) || glyph_is_cmap(lev->glyph)
+            || glyph_is_invisible(lev->glyph)))
         lev->glyph = glyph;
     if (show)
         show_glyph(x, y, glyph);

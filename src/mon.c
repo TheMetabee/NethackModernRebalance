@@ -1308,7 +1308,7 @@ movemon_singlemon(struct monst *mtmp)
     }
 
     /* continue if the monster died fighting */
-    if (Conflict && !mtmp->iswiz && m_canseeu(mtmp)) {
+    if (Conflict && !mtmp->iswiz && mtmp->mcansee) {
         /* Note:
          *  Conflict does not take effect in the first round.
          *  Therefore, A monster when stepping into the area will
@@ -1317,7 +1317,7 @@ movemon_singlemon(struct monst *mtmp)
          *  The call to fightm() must be _last_.  The monster might
          *  have died if it returns 1.
          */
-        if (cansee(mtmp->mx, mtmp->my)
+        if (couldsee(mtmp->mx, mtmp->my)
             && (mdistu(mtmp) <= BOLT_LIM * BOLT_LIM)
             && fightm(mtmp))
             return FALSE; /* mon might have died */
@@ -1808,11 +1808,9 @@ mon_givit(struct monst *mtmp, struct permonst *ptr)
          *
          * A monster being invisible gains no benefit against other
          * monsters, and an invisible pet when hero can't see invisible
-         * is a nuisance at best, so this is probably detrimental.
-         * Players will just have to live with it if they want to be
-         * able to have pets gain intrinsics from eating corpses.
+         * is a nuisance at best, so pets don't become invisible.
          */
-        if (!mtmp->perminvis || mtmp->invis_blkd) {
+        if (!mtmp->mtame && (!mtmp->perminvis || mtmp->invis_blkd)) {
             char mtmpbuf[BUFSZ];
 
             Strcpy(mtmpbuf, Monnam(mtmp));
@@ -2104,7 +2102,7 @@ mon_allowflags(struct monst *mtmp)
         allowflags |= ALLOW_SSM | ALLOW_SANCT;
     if (passes_walls(mtmp->data))
         allowflags |= (ALLOW_ROCK | ALLOW_WALL);
-    if (throws_rocks(mtmp->data) || m_can_break_boulder(mtmp))
+    if (throws_rocks(mtmp->data))
         allowflags |= ALLOW_ROCK;
     if (can_tunnel)
         allowflags |= ALLOW_DIG;

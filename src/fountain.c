@@ -404,7 +404,7 @@ dipfountain(struct obj *obj)
     Soundeffect(se_dip_water, 50); /* NetHack Modern */
 
     if (!Is_pseudoobj(obj) && obj->otyp == LONG_SWORD && u.ulevel >= 5
-        && !rn2(Role_if(PM_KNIGHT) ? 6 : 30)
+        && !rn2(6)
         /* once upon a time it was possible to poly N daggers into N swords */
         && obj->quan == 1L && !obj->oartifact
         && !exist_artifact(LONG_SWORD, artiname(ART_EXCALIBUR))) {

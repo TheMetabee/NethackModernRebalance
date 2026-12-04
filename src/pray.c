@@ -27,7 +27,7 @@ staticfn void offer_negative_valued(boolean, aligntyp);
 staticfn void offer_fake_amulet(struct obj *, boolean, aligntyp);
 staticfn void offer_different_alignment_altar(struct obj *, aligntyp);
 staticfn void sacrifice_your_race(struct obj *, boolean, aligntyp);
-staticfn int bestow_artifact(uchar);
+staticfn int bestow_artifact(void);
 staticfn int sacrifice_value(struct obj *);
 staticfn int eval_offering(struct obj *, aligntyp);
 staticfn void offer_corpse(struct obj *, boolean, aligntyp);
@@ -1788,7 +1788,7 @@ sacrifice_your_race(
 }
 
 staticfn int
-bestow_artifact(uchar max_giftvalue)
+bestow_artifact(void)
 {
     int nartifacts = nartifact_exist();
     boolean do_bestow = u.ulevel > 2 && u.uluck >= 0;
@@ -1799,14 +1799,13 @@ bestow_artifact(uchar max_giftvalue)
         if (wizard)
             do_bestow = y_n("Gift an artifact?") == 'y';
         else
-            do_bestow = !rn2(6 + (2 * u.ugifts * nartifacts));
+            do_bestow = !rn2(10 + (2 * u.ugifts * nartifacts));
     }
 
     if (do_bestow) {
         struct obj *otmp;
         /* mk_artifact() with NULL obj and a_align() arg can return NULL */
-        otmp = mk_artifact((struct obj *) 0, a_align(u.ux, u.uy),
-                           max_giftvalue, TRUE);
+        otmp = mk_artifact((struct obj *) 0, a_align(u.ux, u.uy));
         if (otmp) {
             char buf[BUFSZ];
 
@@ -2097,27 +2096,15 @@ offer_corpse(struct obj *otmp, boolean highaltar, aligntyp altaralign)
             }
         }
     } else {
-        int orig_luck, luck_increase;
+        int saved_luck = u.uluck;
 
-        if (bestow_artifact(value))
+        if (bestow_artifact())
             return;
 
-        orig_luck = u.uluck;
-        luck_increase = (value * LUCKMAX) / (MAXVALUE * 2);
-
-        /* sacrificing can't increase non-bonus Luck to above the value of the
-           sacrifice; this prevents players immediately maxing their Luck as
-           soon as they find an altar and a few rations via sacrificing lots
-           of low-valued corpses, which can unbalance the early game */
-        if (orig_luck > value)
-            luck_increase = 0;
-        else if (orig_luck + luck_increase > value)
-            luck_increase = value - orig_luck;
-
-        change_luck(luck_increase);
+        change_luck((value * LUCKMAX) / (MAXVALUE * 2));
         if ((int) u.uluck < 0)
             u.uluck = 0;
-        if (u.uluck != orig_luck) {
+        if (u.uluck != saved_luck) {
             if (Blind)
                 You("think %s brushed your %s.", something,
                     body_part(FOOT));

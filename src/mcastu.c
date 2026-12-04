@@ -22,20 +22,9 @@ static struct _mcast_data mcast_data[] = {
 };
 #undef MCASTU_INIT
 
-/* spell lists for specific monster casters */
-/* the spells in the list should be in ascending level order */
-static int mon_cleric_spells[] = {
-    MCAST_OPEN_WOUNDS, MCAST_CURE_SELF, MCAST_CONFUSE_YOU, MCAST_PARALYZE,
-    MCAST_BLIND_YOU, MCAST_INSECTS, MCAST_CURSE_ITEMS, MCAST_LIGHTNING,
-    MCAST_FIRE_PILLAR, MCAST_GEYSER
-};
-static int mon_wizard_spells[] = {
-    MCAST_PSI_BOLT, MCAST_CURE_SELF, MCAST_HASTE_SELF, MCAST_STUN_YOU,
-    MCAST_DISAPPEAR, MCAST_WEAKEN_YOU, MCAST_DESTRY_ARMR, MCAST_CURSE_ITEMS,
-    MCAST_AGGRAVATION, MCAST_SUMMON_MONS, MCAST_CLONE_WIZ, MCAST_DEATH_TOUCH
-};
-
 staticfn void cursetxt(struct monst *, boolean);
+staticfn int choose_magic_spell(int);
+staticfn int choose_clerical_spell(int);
 staticfn int choose_monster_spell(struct monst *, int);
 staticfn int m_cure_self(struct monst *, int);
 staticfn void mcast_death_touch(struct monst *);
@@ -84,42 +73,115 @@ cursetxt(struct monst *mtmp, boolean undirected)
     }
 }
 
+/* convert a level based random selection into a specific mage spell;
+   inappropriate choices will be screened out by spell_would_be_useless() */
+staticfn int
+choose_magic_spell(int spellval)
+{
+    /* for 3.4.3 and earlier, val greater than 22 selected the default spell
+     */
+    while (spellval > 24 && rn2(25))
+        spellval = rn2(spellval);
+
+    switch (spellval) {
+    case 24:
+    case 23:
+        if (Antimagic || Hallucination)
+            return MCAST_PSI_BOLT;
+        FALLTHROUGH;
+        /*FALLTHRU*/
+    case 22:
+    case 21:
+    case 20:
+        return MCAST_DEATH_TOUCH;
+    case 19:
+    case 18:
+        return MCAST_CLONE_WIZ;
+    case 17:
+    case 16:
+    case 15:
+        return MCAST_SUMMON_MONS;
+    case 14:
+    case 13:
+        return MCAST_AGGRAVATION;
+    case 12:
+    case 11:
+    case 10:
+        return MCAST_CURSE_ITEMS;
+    case 9:
+    case 8:
+        return MCAST_DESTRY_ARMR;
+    case 7:
+    case 6:
+        return MCAST_WEAKEN_YOU;
+    case 5:
+    case 4:
+        return MCAST_DISAPPEAR;
+    case 3:
+        return MCAST_STUN_YOU;
+    case 2:
+        return MCAST_HASTE_SELF;
+    case 1:
+        return MCAST_CURE_SELF;
+    case 0:
+    default:
+        return MCAST_PSI_BOLT;
+    }
+}
+
+/* convert a level based random selection into a specific cleric spell */
+staticfn int
+choose_clerical_spell(int spellnum)
+{
+    /* for 3.4.3 and earlier, num greater than 13 selected the default spell
+     */
+    while (spellnum > 15 && rn2(16))
+        spellnum = rn2(spellnum);
+
+    switch (spellnum) {
+    case 15:
+    case 14:
+        if (rn2(3))
+            return MCAST_OPEN_WOUNDS;
+        FALLTHROUGH;
+        /*FALLTHRU*/
+    case 13:
+        return MCAST_GEYSER;
+    case 12:
+        return MCAST_FIRE_PILLAR;
+    case 11:
+        return MCAST_LIGHTNING;
+    case 10:
+    case 9:
+        return MCAST_CURSE_ITEMS;
+    case 8:
+        return MCAST_INSECTS;
+    case 7:
+    case 6:
+        return MCAST_BLIND_YOU;
+    case 5:
+    case 4:
+        return MCAST_PARALYZE;
+    case 3:
+    case 2:
+        return MCAST_CONFUSE_YOU;
+    case 1:
+        return MCAST_CURE_SELF;
+    case 0:
+    default:
+        return MCAST_OPEN_WOUNDS;
+    }
+}
+
 /* choose a spell for monster to cast */
 staticfn int
 choose_monster_spell(struct monst *mtmp, int adtyp)
 {
-    int *list = NULL;
-    int i, spellval, len = 0;
-    int maxlev;
+    int spellval = rn2(mtmp->m_lev);
 
-    /* which spell list to use? */
-    if (adtyp == AD_SPEL) {
-        list = mon_wizard_spells;
-        len = SIZE(mon_wizard_spells);
-    } else if (adtyp == AD_CLRC) {
-        list = mon_cleric_spells;
-        len = SIZE(mon_cleric_spells);
-    }
-
-    if (!list || len < 1)
-        return MCAST_PSI_BOLT;
-
-    /* max spell level in this monster spell list */
-    maxlev = mcast_data[list[len - 1]].level;
-
-    /* which level spell to cast? */
-    spellval = rn2(mtmp->m_lev);
-    if (spellval > maxlev && rn2(maxlev))
-        spellval = rn2(maxlev);
-
-    /* find the highest spell in the list we could cast */
-    for (i = len-1; i >= 0; i--)
-        if (mcast_data[list[i]].level <= spellval
-            && !spell_would_be_useless(mtmp, list[i]))
-            return list[i];
-
-    /* or return the first spell in the list */
-    return list[0];
+    if (adtyp == AD_SPEL)
+        return choose_magic_spell(spellval);
+    return choose_clerical_spell(spellval);
 }
 
 /* return values:
@@ -921,35 +983,13 @@ spell_would_be_useless(struct monst *mtmp, int spellnum)
      * We really want something like "if the monster could see mux, muy".
      */
 
-    /* spell is only cast by hostile monsters */
-    if ((mcast_data[spellnum].flags & MCF_HOSTILE) != 0) {
-        if (mtmp->mpeaceful)
-            return TRUE;
-    }
-
-    /* spell needs the monster to see hero */
-    if ((mcast_data[spellnum].flags & MCF_SIGHT) != 0) {
-        boolean mcouldseeu = couldsee(mtmp->mx, mtmp->my);
-
-        if (!mcouldseeu)
-            return TRUE;
-    }
+    boolean mcouldseeu = couldsee(mtmp->mx, mtmp->my);
 
     switch (spellnum) {
-    case MCAST_DEATH_TOUCH:
-        if ((Antimagic || Hallucination) && !rn2(2))
-            return TRUE;
-        break;
-    case MCAST_GEYSER:
-        if (!rn2(5))
-            return TRUE;
-        break;
-    case MCAST_CLONE_WIZ:
-        /* only the Wizard is allowed to clone himself */
-        if (!mtmp->iswiz || svc.context.no_of_wizards > 1)
-            return TRUE;
-        break;
     case MCAST_AGGRAVATION:
+        /* aggravate monsters, etc. won't be cast by peaceful monsters */
+        if (mtmp->mpeaceful)
+            return TRUE;
         /* aggravation (global wakeup) when everyone is already active */
         /* if nothing needs to be awakened then this spell is useless
            but caster might not realize that [chance to pick it then
@@ -957,6 +997,19 @@ spell_would_be_useless(struct monst *mtmp, int spellnum)
            will eventually end up picking it too often] */
         if (!has_aggravatables(mtmp))
             return rn2(100) ? TRUE : FALSE;
+        break;
+    case MCAST_SUMMON_MONS:
+    case MCAST_INSECTS:
+        /* won't be cast by peaceful monsters, or if the monster doesn't
+           think you're around */
+        if (mtmp->mpeaceful || !mcouldseeu)
+            return TRUE;
+        break;
+    case MCAST_CLONE_WIZ:
+        /* only the Wizard is allowed to clone himself */
+        if (mtmp->mpeaceful || !mtmp->iswiz
+            || svc.context.no_of_wizards > 1)
+            return TRUE;
         break;
     case MCAST_HASTE_SELF:
         /* haste self when already fast */
@@ -981,6 +1034,7 @@ spell_would_be_useless(struct monst *mtmp, int spellnum)
             return TRUE;
         break;
     case MCAST_BLIND_YOU:
+        /* blindness spell on blinded player */
         if (Blinded)
             return TRUE;
         break;

@@ -221,6 +221,7 @@ explode(
     short exploding_wand_typ = 0;
     boolean you_exploding = (olet == MON_EXPLODE && type >= 0);
     boolean didmsg = FALSE;
+    boolean sphere; /* an exploding sphere, as opposed to a gas spore */
 
     if (olet == WAND_CLASS) { /* retributive strike */
         /* 'type' is passed as (wand's object type * -1); save
@@ -366,6 +367,7 @@ explode(
         if (!str)
             str = adstr;
     }
+    sphere = (olet == MON_EXPLODE && adtyp != AD_PHYS);
 
     any_shield = visible = FALSE;
     for (i = 0; i < 3; i++)
@@ -496,7 +498,7 @@ explode(
 
                 /* Affect the floor unless the player caused the explosion
                  * from inside their engulfer. */
-                if (!(u.uswallow && !svc.context.mon_moving))
+                if (!sphere && !(u.uswallow && !svc.context.mon_moving))
                     (void) zap_over_floor(xx, yy, type,
                                           &shopdamage, FALSE,
                                           exploding_wand_typ);
@@ -530,8 +532,10 @@ explode(
                           unmorphed_str ? " explosion" : "");
                 }
 
-                itemdmg = destroy_items(mtmp, (int) adtyp, dam);
-                if (adtyp == AD_FIRE) {
+                /* a polymorphed hero's explosion harms no one's items */
+                if (!(sphere && you_exploding))
+                    itemdmg = destroy_items(mtmp, (int) adtyp, dam);
+                if (adtyp == AD_FIRE && !sphere) {
                     (void) burnarmor(mtmp);
                     ignite_items(mtmp->minvent);
                 }
@@ -636,11 +640,24 @@ explode(
             You("are unharmed!");
         } else if (adtyp == AD_PHYS || adtyp == AD_ACID)
             damu = Maybe_Adjust_Phys(damu, STRANGE_OBJECT);
-        if (adtyp == AD_FIRE) {
-            (void) burnarmor(&gy.youmonst);
-            ignite_items(gi.invent);
+        /* an exploding sphere leaves the hero's gear alone, but part of
+           its blast can be ducked */
+        if (sphere) {
+            if (uhurt == 2 && !Invulnerable) {
+                if (ACURR(A_DEX) > rnd(20)) {
+                    You("duck some of the blast.");
+                    damu = (damu + 1) / 2;
+                } else if (flags.verbose) {
+                    You("get blasted!");
+                }
+            }
+        } else {
+            if (adtyp == AD_FIRE) {
+                (void) burnarmor(&gy.youmonst);
+                ignite_items(gi.invent);
+            }
+            (void) destroy_items(&gy.youmonst, (int) adtyp, dam);
         }
-        (void) destroy_items(&gy.youmonst, (int) adtyp, dam);
 
         ugolemeffects((int) adtyp, damu);
         if (uhurt == 2) {

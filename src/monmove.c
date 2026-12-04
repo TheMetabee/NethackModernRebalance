@@ -133,50 +133,6 @@ mon_yells(struct monst *mon, const char *shout)
     }
 }
 
-/* can monster mtmp break boulders? */
-boolean
-m_can_break_boulder(struct monst *mtmp)
-{
-    return (is_rider(mtmp->data)
-            || (!mtmp->mspec_used
-                && (mtmp->isshk || mtmp->ispriest
-                    || (mtmp->data->msound == MS_LEADER))));
-}
-
-/* monster mtmp breaks boulder at x,y */
-void
-m_break_boulder(struct monst *mtmp, coordxy x, coordxy y)
-{
-    struct obj *otmp;
-
-    if (m_can_break_boulder(mtmp) && ((otmp = sobj_at(BOULDER, x, y)) != 0)) {
-        if (!is_rider(mtmp->data)) {
-            if (!Deaf && (mdistu(mtmp) < 4*4)) {
-                if (canspotmon(mtmp))
-                    set_msg_xy(mtmp->mx, mtmp->my);
-                pline("%s mutters %s.",
-                      Monnam(mtmp),
-                      mtmp->ispriest ? "a prayer" : "an incantation");
-            }
-            mtmp->mspec_used += rn1(20, 10);
-        }
-        if (cansee(x, y)) {
-            set_msg_xy(x, y);
-            pline_The("boulder falls apart.");
-        }
-
-        /* boulders pushed onto shop's boundary or free spot are cases where
-           an item not in hero's inventory can have its unpaid flag set;
-           if the boulder isn't already on the bill, don't charge for it */
-        if (otmp->unpaid) {
-            /* remove original from bill + add cloned copy to used-up bill */
-            bill_dummy_object(otmp);
-        }
-        /* fracturing keeps otmp, changing its otyp from BOULDER to ROCK */
-        fracture_rock(otmp);
-    }
-}
-
 staticfn void
 watch_on_duty(struct monst *mtmp)
 {
@@ -796,7 +752,7 @@ dochug(struct monst *mtmp)
     distfleeck(mtmp, &inrange, &nearby, &scared);
 
     /* search for and potentially use defensive or miscellaneous items. */
-    if (find_defensive(mtmp, FALSE)) {
+    if (find_defensive(mtmp)) {
         if (use_defensive(mtmp) != 0)
             return 1;
     } else if (find_misc(mtmp)) {
@@ -1930,11 +1886,8 @@ m_move(struct monst *mtmp, int after)
         coord *mtrk;
 
         cnt = mfndpos(mtmp, &mfp, flag);
-        if (cnt == 0 && !is_unicorn(mtmp->data)) {
-            if (find_defensive(mtmp, TRUE) && use_defensive(mtmp))
-                return MMOVE_DONE;
+        if (cnt == 0 && !is_unicorn(mtmp->data))
             return MMOVE_NOMOVES;
-        }
         chcnt = 0;
         jcnt = min(MTSZ, cnt - 1);
         chi = -1;
@@ -2045,11 +1998,6 @@ m_move(struct monst *mtmp, int after)
 
         if (!m_in_out_region(mtmp, nix, niy))
             return MMOVE_DONE;
-
-        if ((mfp.info[chi] & ALLOW_ROCK) && m_can_break_boulder(mtmp)) {
-            (void) m_break_boulder(mtmp, nix, niy);
-            return MMOVE_DONE;
-        }
 
         m_postmove_effect(mtmp);
 

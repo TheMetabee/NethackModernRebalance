@@ -145,7 +145,7 @@ extern void init_artifacts(void);
 extern void save_artifacts(NHFILE *);
 extern void restore_artifacts(NHFILE *);
 extern const char *artiname(int);
-extern struct obj *mk_artifact(struct obj *, aligntyp, uchar, boolean);
+extern struct obj *mk_artifact(struct obj *, aligntyp);
 extern const char *artifact_name(const char *, short *, boolean) NONNULLARG1;
 extern boolean exist_artifact(int, const char *) NONNULLPTRS;
 extern void artifact_exists(struct obj *, const char *, boolean, unsigned) ;
@@ -1969,8 +1969,6 @@ extern struct monst *find_pmmonst(int);
 extern int bee_eat_jelly(struct monst *, struct obj *) NONNULLARG12;
 extern void monflee(struct monst *, int, boolean, boolean) NONNULLARG1;
 extern void mon_yells(struct monst *, const char *) NONNULLARG12;
-extern boolean m_can_break_boulder(struct monst *) NONNULLARG1;
-extern void m_break_boulder(struct monst *, coordxy, coordxy) NONNULLARG1;
 extern int dochug(struct monst *) NONNULLARG1;
 extern boolean m_digweapon_check(struct monst *, coordxy, coordxy) NONNULLARG1;
 extern boolean m_avoid_kicked_loc(struct monst *, coordxy, coordxy) NONNULLARG1;
@@ -2085,7 +2083,7 @@ extern boolean hits_bars(struct obj **, coordxy, coordxy, coordxy, coordxy,
 
 /* ### muse.c ### */
 
-extern boolean find_defensive(struct monst *, boolean) NONNULLARG1;
+extern boolean find_defensive(struct monst *) NONNULLARG1;
 extern int use_defensive(struct monst *) NONNULLARG1;
 extern int rnd_defensive_item(struct monst *) NONNULLARG1;
 extern boolean find_offensive(struct monst *) NONNULLARG1;

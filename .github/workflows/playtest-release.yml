@@ -1,0 +1,74 @@
+# Build the fork's Windows and Linux playtest packages.
+# Pushing a tag named playtest-* publishes them as a GitHub pre-release.
+# "Run workflow" on the Actions tab builds them without publishing.
+
+name: playtest release
+
+on:
+  push:
+    tags: [ 'playtest-*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    # an older runner, so that the program also runs on older distributions
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential groff libncurses-dev uuid-dev
+
+      - name: Build package
+        run: sh packaging/package-linux.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: packaging/out/*.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build package
+        shell: powershell
+        run: .\packaging\package-windows.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: packaging/out/*.zip
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [ linux, windows ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+
+      - name: Create the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" packages/* --repo "$REPO" \
+            --verify-tag --prerelease --title "$TAG" \
+            --notes "Unofficial playtest build. Read the README before playing. Source: the $TAG tag of this repository."

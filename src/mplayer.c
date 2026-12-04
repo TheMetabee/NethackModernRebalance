@@ -264,7 +264,7 @@ mk_mplayer(struct permonst *ptr, coordxy x, coordxy y, boolean special)
                 otmp->greased = 1;
             /* mk_artifact() with otmp and A_NONE will never return NULL */
             if (special && rn2(2))
-                otmp = mk_artifact(otmp, A_NONE, 99, FALSE);
+                otmp = mk_artifact(otmp, A_NONE);
             /* usually increase stack size if stackable weapon */
             if (objects[otmp->otyp].oc_merge && !otmp->oartifact
                 && monmightthrowwep(otmp))

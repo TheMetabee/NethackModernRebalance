@@ -6353,7 +6353,7 @@ sp_level_coder_init(void)
     coder->premapped = FALSE;
     coder->solidify = FALSE;
     coder->check_inaccessibles = FALSE;
-    coder->allow_flips = 3; /* allow flipping level horiz/vert */
+    coder->allow_flips = 0; /* never flip level horiz/vert */
     coder->croom = NULL;
     coder->n_subroom = 1;
     coder->lvl_is_joined = FALSE;

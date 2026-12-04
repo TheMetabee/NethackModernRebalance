@@ -22,7 +22,6 @@ staticfn void mquaffmsg(struct monst *, struct obj *) NONNULLPTRS;
 staticfn boolean m_use_healing(struct monst *);
 staticfn boolean m_sees_sleepy_soldier(struct monst *);
 staticfn void m_tele(struct monst *, boolean, boolean, int);
-staticfn boolean m_next2m(struct monst *);
 staticfn void reveal_trap(struct trap *, boolean);
 staticfn int mon_escape(struct monst *, boolean);
 staticfn boolean linedup_chk_corpse(coordxy, coordxy);
@@ -37,7 +36,6 @@ staticfn boolean fhito_loc(struct obj *obj, coordxy x, coordxy y,
 staticfn void mbhit(struct monst *, int, int (*)(MONST_P, OBJ_P),
                   int (*)(OBJ_P, OBJ_P), struct obj *);
 staticfn struct permonst *muse_newcham_mon(struct monst *);
-staticfn int mloot_container(struct monst *mon, struct obj *, boolean);
 staticfn void you_aggravate(struct monst *);
 #if 0
 staticfn boolean necrophiliac(struct obj *, boolean);
@@ -412,33 +410,10 @@ m_tele(
     }
 }
 
-/* return TRUE if monster mtmp has another monster next to it.
- * Called from find_defensive() where it is limited to Is_knox()
- * only, otherwise you could trap two monsters next to each other
- * in a boulder fort, and they would be happy to stay in there. */
-staticfn boolean
-m_next2m(struct monst *mtmp)
-{
-    coordxy x, y;
-    struct monst *m2;
-
-    if (DEADMONSTER(mtmp) || mon_offmap(mtmp))
-        return FALSE;
-
-    for (x = mtmp->mx - 1; x <= mtmp->mx + 1; x++)
-        for (y = mtmp->my - 1; y <= mtmp->my + 1; y++) {
-            if (!isok(x,y))
-                continue;
-            if ((m2 = m_at(x, y)) && m2 != mtmp)
-                return TRUE;
-        }
-    return FALSE;
-}
-
 /* Select a defensive item/action for a monster.  Returns TRUE iff one is
    found. */
 boolean
-find_defensive(struct monst *mtmp, boolean tryescape)
+find_defensive(struct monst *mtmp)
 {
     struct obj *obj;
     struct trap *t;
@@ -453,10 +428,7 @@ find_defensive(struct monst *mtmp, boolean tryescape)
 
     if (is_animal(mtmp->data) || mindless(mtmp->data))
         return FALSE;
-    if (!tryescape && dist2(x, y, mtmp->mux, mtmp->muy) > 25)
-        return FALSE;
-    if (tryescape && Is_knox(&u.uz)
-        && !m_next2u(mtmp) && m_next2m(mtmp))
+    if (dist2(x, y, mtmp->mux, mtmp->muy) > 25)
         return FALSE;
     if (u.uswallow && stuck)
         return FALSE;
@@ -539,20 +511,17 @@ find_defensive(struct monst *mtmp, boolean tryescape)
             }
     }
 
-    if (!tryescape) {
-        /* do we try to heal? */
-        fraction = u.ulevel < 10 ? 5 : u.ulevel < 14 ? 4 : 3;
-        if (mtmp->mhp >= mtmp->mhpmax
-            || (mtmp->mhp >= 10 && mtmp->mhp * fraction >= mtmp->mhpmax))
-            return FALSE;
+    fraction = u.ulevel < 10 ? 5 : u.ulevel < 14 ? 4 : 3;
+    if (mtmp->mhp >= mtmp->mhpmax
+        || (mtmp->mhp >= 10 && mtmp->mhp * fraction >= mtmp->mhpmax))
+        return FALSE;
 
-        if (mtmp->mpeaceful) {
-            if (!nohands(mtmp->data)) {
-                if (m_use_healing(mtmp))
-                    return TRUE;
-            }
-            return FALSE;
+    if (mtmp->mpeaceful) {
+        if (!nohands(mtmp->data)) {
+            if (m_use_healing(mtmp))
+                return TRUE;
         }
+        return FALSE;
     }
 
     if (stuck || immobile || mtmp->mtrapped) {
@@ -2097,7 +2066,6 @@ rnd_offensive_item(struct monst *mtmp)
 #define MUSE_WAN_SPEED_MONSTER 7
 #define MUSE_BULLWHIP 8
 #define MUSE_POT_POLYMORPH 9
-#define MUSE_BAG 10
 
 boolean
 find_misc(struct monst *mtmp)
@@ -2162,17 +2130,6 @@ find_misc(struct monst *mtmp)
      * in the monster's inventory will be chosen.
      * 'nomore()' is nearly worthless because it only screens checking
      * of duplicates when there is no alternate type in between them.
-     *
-     * MUSE_BAG issues:
-     * should allow looting floor container instead of needing the
-     * monster to have picked it up and now be carrying it which takes
-     * extra time and renders heavily filled containers immune;
-     * hero should have a chance to see the monster fail to open a
-     * locked container instead of monster always knowing lock state
-     * (may not be feasible to implement--requires too much per-object
-     * info for each monster);
-     * monster with key should be able to unlock a locked floor
-     * container and not know whether it is trapped.
      */
     for (obj = mtmp->minvent; obj; obj = obj->nobj) {
         /* Monsters shouldn't recognize cursed items; this kludge is
@@ -2239,14 +2196,6 @@ find_misc(struct monst *mtmp)
             gm.m.misc = obj;
             gm.m.has_misc = MUSE_POT_POLYMORPH;
         }
-        nomore(MUSE_BAG);
-        if (Is_container(obj) && obj->otyp != BAG_OF_TRICKS && !rn2(5)
-            && !SchroedingersBox(obj)
-            && !gm.m.has_misc && Has_contents(obj)
-            && !obj->olocked && !obj->otrapped) {
-            gm.m.misc = obj;
-            gm.m.has_misc = MUSE_BAG;
-        }
     }
     return (boolean) !!gm.m.has_misc;
 #undef nomore
@@ -2266,123 +2215,6 @@ muse_newcham_mon(struct monst *mon)
             return Dragon_mail_to_pm(m_armr);
     }
     return rndmonst();
-}
-
-staticfn int
-mloot_container(
-    struct monst *mon,
-    struct obj *container,
-    boolean vismon)
-{
-    char contnr_nam[BUFSZ], mpronounbuf[20];
-    boolean nearby;
-    int takeout_indx, takeout_count, howfar, res = 0;
-
-    if (!container || !Has_contents(container) || container->olocked)
-        return res; /* 0 */
-    /* FIXME: handle cursed bag of holding */
-    if (Is_mbag(container) && container->cursed)
-        return res; /* 0 */
-    if (SchroedingersBox(container))
-        return res;
-
-    switch (rn2(10)) {
-    default: /* case 0, 1, 2, 3: */
-        takeout_count = 1;
-        break;
-    case 4: case 5: case 6:
-        takeout_count = 2;
-        break;
-    case 7: case 8:
-        takeout_count = 3;
-        break;
-    case 9:
-        takeout_count = 4;
-        break;
-    }
-    howfar = mdistu(mon);
-    nearby = (howfar <= 7 * 7);
-    contnr_nam[0] = mpronounbuf[0] = '\0';
-    if (vismon) {
-        /* do this once so that when hallucinating it won't change
-           from one item to the next */
-        Strcpy(mpronounbuf, mhe(mon));
-    }
-
-    for (takeout_indx = 0; takeout_indx < takeout_count; ++takeout_indx) {
-        struct obj *xobj;
-        int nitems;
-
-        if (!Has_contents(container)) /* might have removed all items */
-            break;
-        /* TODO?
-         *  Monster ought to prioritize on something it wants to use.
-         */
-        nitems = 0;
-        for (xobj = container->cobj; xobj != 0; xobj = xobj->nobj)
-            ++nitems;
-        /* nitems is always greater than 0 due to Has_contents() check;
-           throttle item removal as the container becomes less filled */
-        if (!rn2(nitems + 1))
-            break;
-        nitems = rn2(nitems);
-        for (xobj = container->cobj; xobj != 0; xobj = xobj->nobj)
-            if (--nitems < 0)
-                break;
-        assert(xobj != NULL);
-
-        container->cknown = 0; /* hero no longer knows container's contents
-                                * even if [attempted] removal is observed */
-        if (!*contnr_nam) {
-            /* xname sets dknown, distant_name might depending on its own
-               idea about nearness */
-            Strcpy(contnr_nam, an(nearby ? xname(container)
-                                         : distant_name(container, xname)));
-        }
-        /* this was originally just 'can_carry(mon, xobj)' which
-           covers objects a monster shouldn't pick up but also
-           checks carrying capacity; for that, it ended up counting
-           xobj's weight twice when container is carried; so take
-           xobj out, check whether it can be carried, and then put
-           it back (below) if it can't be */
-        obj_extract_self(xobj); /* this reduces container's weight */
-        /* check whether mon can handle xobj and whether weight of xobj plus
-           minvent (including container, now without xobj) can be carried */
-        if (can_carry(mon, xobj)) {
-            if (vismon) {
-                if (howfar > 2) /* not adjacent */
-                    Norep("%s rummages through %s.", Monnam(mon), contnr_nam);
-                else if (takeout_indx == 0) /* adjacent, first item */
-                    pline_mon(mon, "%s removes %s from %s.", Monnam(mon),
-                          doname(xobj), contnr_nam);
-                else /* adjacent, additional items */
-                    pline("%s removes %s.", upstart(mpronounbuf),
-                          doname(xobj));
-            }
-            if (container->otyp == ICE_BOX)
-                removed_from_icebox(xobj); /* resume rotting for corpse */
-            /* obj_extract_self(xobj); -- already done above */
-            (void) mpickobj(mon, xobj);
-            res = 2;
-        } else { /* couldn't carry xobj separately so put back inside */
-            /* an achievement prize (castle's wand?) might already be
-               marked nomerge (when it hasn't been in invent yet) */
-            boolean already_nomerge = xobj->nomerge != 0,
-                    just_xobj = !Has_contents(container);
-
-            /* this doesn't restore the original contents ordering
-               [shouldn't be a problem; even though this item didn't
-               give the rummage message, that's what mon was doing] */
-            xobj->nomerge = 1;
-            xobj = add_to_container(container, xobj);
-            if (!already_nomerge)
-                xobj->nomerge = 0;
-            container->owt = weight(container);
-            if (just_xobj)
-                break; /* out of takeout_count loop */
-        } /* can_carry */
-    } /* takeout_count */
-    return res;
 }
 
 DISABLE_WARNING_UNREACHABLE_CODE
@@ -2550,10 +2382,6 @@ use_misc(struct monst *mtmp)
 
         (void) newcham(mtmp, (struct permonst *) 0, NC_SHOW_MSG);
         return 2;
-    case MUSE_BAG:
-        if (!otmp)
-            panic(MissingMiscellaneousItem, "container");
-        return mloot_container(mtmp, otmp, vismon);
     case MUSE_BULLWHIP:
         /* attempt to disarm hero */
         {
@@ -2773,9 +2601,6 @@ searches_for_item(struct monst *mon, struct obj *obj)
                               && mon->data != &mons[PM_KI_RIN]);
         if (typ == FROST_HORN || typ == FIRE_HORN)
             return (obj->spe > 0 && can_blow(mon));
-        if (Is_container(obj) && !(Is_mbag(obj) && obj->cursed)
-            && !obj->olocked)
-            return TRUE;
         if (typ == EXPENSIVE_CAMERA)
             return (obj->spe > 0);
         break;

@@ -895,7 +895,7 @@ mksobj_init(struct obj **obj, boolean artif)
 
         if (artif && !rn2(20 + (10 * nartifact_exist()))) {
             /* mk_artifact() with otmp and A_NONE will never return NULL */
-            otmp = mk_artifact(otmp, (aligntyp) A_NONE, 99, TRUE);
+            otmp = mk_artifact(otmp, (aligntyp) A_NONE);
             *obj = otmp;
         }
         break;
@@ -1103,7 +1103,7 @@ mksobj_init(struct obj **obj, boolean artif)
             blessorcurse(otmp, 10);
         if (artif && !rn2(40 + (10 * nartifact_exist()))) {
             /* mk_artifact() with otmp and A_NONE will never return NULL */
-            otmp = mk_artifact(otmp, (aligntyp) A_NONE, 99, TRUE);
+            otmp = mk_artifact(otmp, (aligntyp) A_NONE);
             *obj = otmp;
         }
         /* simulate lacquered armor for samurai */
@@ -1120,7 +1120,7 @@ mksobj_init(struct obj **obj, boolean artif)
         break;
     case WAND_CLASS:
         if (otmp->otyp == WAN_WISHING)
-            otmp->spe = 1;
+            otmp->spe = rnd(3);
         else if (otmp->otyp == WAN_STASIS)
             /* just as easy to recharge as other NODIR wands, but starts with
                fewer charges */
@@ -1240,7 +1240,7 @@ mandatory_initializations(struct obj *otmp)
     /* unique objects may have an associated artifact entry */
     if (objects[otmp->otyp].oc_unique && !otmp->oartifact) {
         /* mk_artifact() with otmp and A_NONE will never return NULL */
-        otmp = mk_artifact(otmp, (aligntyp) A_NONE, 99, FALSE);
+        otmp = mk_artifact(otmp, (aligntyp) A_NONE);
     }
     otmp->owt = weight(otmp);
     return otmp;
