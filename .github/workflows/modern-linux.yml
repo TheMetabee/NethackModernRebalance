@@ -309,7 +309,7 @@ jobs:
       - uses: softprops/action-gh-release@v3
         with:
           draft: true
-          name: NetHack Modern ${{ github.ref_name }}
+          name: NetHack Modern Rebalance ${{ github.ref_name }}
           files: |
             dist/*.AppImage
             dist/*.AppImage.minisig

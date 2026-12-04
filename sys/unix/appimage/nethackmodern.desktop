@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=NetHack Modern
-Comment=NetHack 5.0 with modern effects and sound
+Name=NetHack Modern Rebalance
+Comment=NetHack with modern effects and sound, and rules toward 3.6.7
 Exec=nethackmodern
 Icon=nethackmodern
 Terminal=false
