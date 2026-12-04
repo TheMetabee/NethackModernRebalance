@@ -3,14 +3,14 @@
 #
 # The AppImage itself is read-only, but NetHack writes its saves, scores
 # and lock files into its own directory. So the game runs from a writable
-# directory, by default ~/.local/share/nethackmodern, which holds the
+# directory, by default ~/.local/share/nethackmodern-rebalance, which holds the
 # player's files and links to the read-only game data in the AppImage.
 # The links are refreshed on every start, since the AppImage is mounted
 # somewhere new each time.
 
 HERE=$(dirname "$(readlink -f "$0")")
 DATA="$HERE/usr/share/nethackmodern"
-GAMEDIR="${NETHACKMODERN_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/nethackmodern}"
+GAMEDIR="${NETHACKMODERN_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/nethackmodern-rebalance}"
 
 mkdir -p "$GAMEDIR/save" || {
     echo "NetHack Modern Rebalance: cannot create $GAMEDIR" >&2

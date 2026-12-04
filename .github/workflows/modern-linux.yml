@@ -182,7 +182,7 @@ jobs:
           cd "$RUNNER_TEMP"
           image=$(ls "$GITHUB_WORKSPACE"/dist/*.AppImage)
           "$image" --version
-          dir="$HOME/.local/share/nethackmodern"
+          dir="$HOME/.local/share/nethackmodern-rebalance"
           test -L "$dir/nhdat"
           test -f "$dir/sysconf"
           test -d "$dir/save"

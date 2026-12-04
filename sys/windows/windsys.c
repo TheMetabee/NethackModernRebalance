@@ -981,7 +981,9 @@ build_known_folder_path(const KNOWNFOLDERID *folder_id, char *path,
     if (!get_known_folder_path(folder_id, path, path_size))
         return FALSE;
 
-    strcat(path, "\\NetHack\\");
+    /* saves, bones, scores and sysconf are kept apart from other NetHack
+       builds; the player's settings (the unversioned folder) are shared */
+    strcat(path, versioned ? "\\NetHackRebalance\\" : "\\NetHack\\");
     create_directory(path);
     if (versioned) {
         Sprintf(eos(path), "%d.%d\\", VERSION_MAJOR, VERSION_MINOR);

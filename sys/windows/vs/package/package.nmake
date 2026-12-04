@@ -131,7 +131,10 @@ $(VSBINDIR)\symbols.template: $(BinDir)\symbols.template
 $(VSBINDIR)\nethackrc.template: $(BinDir)\nethackrc.template
 	copy /Y $(BinDir)\nethackrc.template $@
 $(VSBINDIR)\sysconf.template: $(UNIXSYS)\sysconf $(MSWSYS)\sysconf-addons.txt
-	copy /Y $(UNIXSYS)\sysconf+$(MSWSYS)\sysconf-addons.txt $@
+	@rem the template's Linux program paths are reported as errors on Windows
+	copy /Y /B $(UNIXSYS)\sysconf+$(MSWSYS)\sysconf-addons.txt $@.all
+	findstr /V /B /C:"GDBPATH=" /C:"GREPPATH=" $@.all > $@
+	del $@.all
 # NetHack Modern: sound samples for the miniaudio soundlib
 modernsounds:
 	@if not exist $(VSBINDIR)\sounds\*.* mkdir $(VSBINDIR)\sounds
