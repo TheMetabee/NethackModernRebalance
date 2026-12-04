@@ -190,7 +190,7 @@ mswin_display_splash_window(BOOL show_ver)
         char verbuf[BUFSZ];
         /* int verstrsize = 0; */
 
-        Sprintf(verbuf, "NetHack Modern v%s\n", MODERN_VERSION_STRING);
+        Sprintf(verbuf, "NetHack Modern Rebalance v%s\n", MODERN_VERSION_STRING);
         strbuf_append(&strbuf, verbuf); /* NetHack Modern */
         getversionstring(verbuf, sizeof verbuf);
         strbuf_append(&strbuf, verbuf);
@@ -379,7 +379,7 @@ NHSplashWndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             HWND ok = GetDlgItem(hWnd, IDOK);
 
             th_splash_dark_titlebar(hWnd);
-            SetWindowTextA(hWnd, "Welcome to NetHack Modern");
+            SetWindowTextA(hWnd, "Welcome to NetHack Modern Rebalance");
             SetWindowLongPtr(ok, GWL_STYLE,
                              (GetWindowLongPtr(ok, GWL_STYLE) & ~BS_TYPEMASK)
                                  | BS_OWNERDRAW);
@@ -526,7 +526,7 @@ NHSplashWndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 #define MS_NBTN 3
 
 static const char *const ms_label[MS_NBTN] = {
-    "Play NetHack Modern", "About", "Exit"
+    "Play NetHack Modern Rebalance", "About", "Exit"
 };
 static HWND ms_hwnd;
 static int ms_result = -1; /* the button chosen; -1 while waiting */
@@ -1113,13 +1113,13 @@ ms_paint(HWND hWnd, HDC hdc)
     r.bottom = h - (int) (18 * s);
     r.top = r.bottom - (int) (20 * s);
     SelectObject(mdc, small);
-    Sprintf(buf, "NetHack %d.%d.%d", VERSION_MAJOR, VERSION_MINOR,
-            PATCHLEVEL);
+    Sprintf(buf, "NetHack %d.%d.%d base, %s", VERSION_MAJOR, VERSION_MINOR,
+            PATCHLEVEL, REBALANCE_TAG);
     ms_text(mdc, buf, &r, DT_LEFT | DT_BOTTOM | DT_SINGLELINE, TH_TEXT_DIM,
             1);
     OffsetRect(&r, 0, -(int) (21 * s));
     SelectObject(mdc, small_b);
-    Sprintf(buf, "NetHack Modern v%s", MODERN_VERSION_STRING);
+    Sprintf(buf, "NetHack Modern Rebalance v%s", MODERN_VERSION_STRING);
     ms_text(mdc, buf, &r, DT_LEFT | DT_BOTTOM | DT_SINGLELINE, TH_ACCENT, 1);
 
     /* the copyright, bottom right */

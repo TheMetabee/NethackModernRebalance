@@ -13,7 +13,7 @@ DATA="$HERE/usr/share/nethackmodern"
 GAMEDIR="${NETHACKMODERN_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/nethackmodern}"
 
 mkdir -p "$GAMEDIR/save" || {
-    echo "NetHack Modern: cannot create $GAMEDIR" >&2
+    echo "NetHack Modern Rebalance: cannot create $GAMEDIR" >&2
     exit 1
 }
 for f in nhdat symbols license recover sounds tiles.bmp splash_art.png fonts; do

@@ -165,8 +165,8 @@ jobs:
             sh sys/unix/appimage/build-appimage.sh playground dist
           ls -l dist
           # the download is named after the version too, like the Windows
-          # zip: NetHackModern-v0.2.0-x86_64.AppImage comes as
-          # NetHackModern-v0.2.0-linux-x86_64-AppImage.zip
+          # zip: NetHackModernRebalance-v0.2.0-x86_64.AppImage comes as
+          # NetHackModernRebalance-v0.2.0-linux-x86_64-AppImage.zip
           base=$(basename dist/*.AppImage .AppImage)
           echo "artifact=${base%-x86_64}-linux-x86_64-AppImage" \
             >> "$GITHUB_OUTPUT"

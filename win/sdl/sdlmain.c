@@ -4613,7 +4613,7 @@ sdl_music_toggle(void)
 /* ---- the title screen (as NetHackW's) ------------------------------ */
 
 static const char *const sdl_title_label[FXV_TITLE_NBTN] = {
-    "Play NetHack Modern", "About", "Exit"
+    "Play NetHack Modern Rebalance", "About", "Exit"
 };
 
 #define SDL_IN4(r, x, y) \
@@ -4752,14 +4752,14 @@ sdl_draw_title(void)
     m = (int) (24 * s);
     f = sdl_face(SDL_FACE_UI, max(10, (int) (14 * s)));
     y = h - (int) (18 * s) - TTF_GetFontHeight(f);
-    Sprintf(buf, "NetHack %d.%d.%d", VERSION_MAJOR, VERSION_MINOR,
-            PATCHLEVEL);
+    Sprintf(buf, "NetHack %d.%d.%d base, %s", VERSION_MAJOR, VERSION_MINOR,
+            PATCHLEVEL, REBALANCE_TAG);
     (void) sdl_face_text(f, buf, m, y, 0, dim, 1);
     (void) sdl_face_text(f, COPYRIGHT_BANNER_D, w - m, y, 2, dim, 1);
     (void) sdl_face_text(f, COPYRIGHT_BANNER_A, w - m, y - (int) (21 * s), 2,
                          dim, 1);
     f = sdl_face(SDL_FACE_UI_BOLD, max(10, (int) (15 * s)));
-    Sprintf(buf, "NetHack Modern v%s", MODERN_VERSION_STRING);
+    Sprintf(buf, "NetHack Modern Rebalance v%s", MODERN_VERSION_STRING);
     (void) sdl_face_text(f, buf, m, y - (int) (21 * s), 0, accent, 1);
 }
 
@@ -4770,7 +4770,7 @@ sdl_title_about(void)
     winid w = sdl_create_nhwindow(NHW_TEXT);
     char buf[BUFSZ];
 
-    Sprintf(buf, "NetHack Modern v%s", MODERN_VERSION_STRING);
+    Sprintf(buf, "NetHack Modern Rebalance v%s", MODERN_VERSION_STRING);
     sdl_putstr(w, ATR_BOLD, buf);
     sdl_putstr(w, 0, getversionstring(buf, sizeof buf));
     sdl_putstr(w, 0, "");
@@ -4779,8 +4779,8 @@ sdl_title_about(void)
     sdl_putstr(w, 0, COPYRIGHT_BANNER_C);
     sdl_putstr(w, 0, COPYRIGHT_BANNER_D);
     sdl_putstr(w, 0, "");
-    sdl_putstr(w, 0, "NetHack Modern adds presentation only: effects,");
-    sdl_putstr(w, 0, "sound and this window. The game is NetHack's own.");
+    sdl_putstr(w, 0, "NetHack Modern Rebalance adds effects, sound and this window,");
+    sdl_putstr(w, 0, "and brings some gameplay rules back toward NetHack 3.6.7.");
     (void) sdl_run_overlay(sdl_getwin(w), PICK_NONE, (menu_item **) 0);
     sdl_destroy_nhwindow(w);
 }
@@ -6607,7 +6607,7 @@ sdl_init_nhwindows(int *argc, char **argv)
         }
         if (iflags.fx_window_w && iflags.fx_window_h) /* fx_window_size */
             ww = iflags.fx_window_w, wh = iflags.fx_window_h;
-        if (!SDL_CreateWindowAndRenderer("NetHack Modern", ww, wh,
+        if (!SDL_CreateWindowAndRenderer("NetHack Modern Rebalance", ww, wh,
                                          SDL_WINDOW_RESIZABLE
                                              | SDL_WINDOW_HIGH_PIXEL_DENSITY,
                                          &sdl.window, &sdl.ren)) {

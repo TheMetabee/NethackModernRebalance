@@ -86,9 +86,9 @@ DBGSYMZIP = $(VSPACKAGEDIR)\nethack-$(NHV)-win-$(PlatformFileName)-debugsymbols.
 
 packageall: packagezip
 
-# NetHack Modern: the release zip is NetHackModern-v<version>-windows-x64.zip,
+# NetHack Modern: the release zip is NetHackModernRebalance-v<version>-windows-x64.zip,
 # the version being the game's own (MODERN_VERSION_STRING in include\fx.h),
-# with everything in vsbinary under a NethackModernW folder plus the latest
+# with everything in vsbinary under a NethackModernRebalanceW folder plus the latest
 # README and Guidebook (make-release-zip.ps1); it takes the place of the
 # DevTeam's nethack-<ver>-win-<platform>.zip
 packagezip: showvar vsbindir vspackagedir $(FILESTOZIP) modernsounds releasezip $(DBGSYMZIP)

@@ -15,9 +15,9 @@
 # The SDL window's font is bundled: $FONT (default DejaVu Sans Mono from
 # the system), with $FONT_LICENSE beside it if given.
 #
-# Always makes <output dir>/NetHackModern.AppDir (its AppRun can be run as
+# Always makes <output dir>/NetHackModernRebalance.AppDir (its AppRun can be run as
 # it is, for testing). If appimagetool is found ($APPIMAGETOOL or on the
-# PATH), also packs it into <output dir>/NetHackModern-<version>-x86_64.AppImage;
+# PATH), also packs it into <output dir>/NetHackModernRebalance-<version>-x86_64.AppImage;
 # $APPIMAGE_RUNTIME, if set, is passed to it as the runtime file. The
 # relocatable build looks for libraries in usr/lib beside the binary.
 
@@ -33,7 +33,7 @@ TOP=$(cd "$HERE/../../.." && pwd)
 SRC=$(cd "$1" && pwd)
 mkdir -p "$2"
 OUT=$(cd "$2" && pwd)
-APPDIR="$OUT/NetHackModern.AppDir"
+APPDIR="$OUT/NetHackModernRebalance.AppDir"
 VERSION=${VERSION:-$(git -C "$TOP" describe --tags --match 'v[0-9]*' \
                      --always 2>/dev/null \
                      || echo dev)}
@@ -95,7 +95,7 @@ echo "made $APPDIR"
 
 TOOL=${APPIMAGETOOL:-$(command -v appimagetool || true)}
 if [ -n "$TOOL" ]; then
-    IMAGE="$OUT/NetHackModern-$VERSION-x86_64.AppImage"
+    IMAGE="$OUT/NetHackModernRebalance-$VERSION-x86_64.AppImage"
     if [ -n "$APPIMAGE_RUNTIME" ]; then
         ARCH=x86_64 "$TOOL" --runtime-file "$APPIMAGE_RUNTIME" \
             "$APPDIR" "$IMAGE"

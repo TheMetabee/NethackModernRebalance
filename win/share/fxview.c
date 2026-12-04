@@ -3643,7 +3643,7 @@ fxv_update_badge(char *text, size_t sz)
 
     if (!fxu_badge() || !(r = fxu_get()))
         return FALSE;
-    Snprintf(text, sz, "NetHack Modern %s is out", r->tag);
+    Snprintf(text, sz, "NetHack Modern Rebalance %s is out", r->tag);
     return TRUE;
 }
 
@@ -3742,7 +3742,7 @@ fxv_update_news(void)
     win = create_nhwindow(NHW_MENU);
     start_menu(win, MENU_BEHAVE_STANDARD);
     any = cg.zeroany;
-    Snprintf(buf, sizeof buf, "NetHack Modern %s%s", r->tag,
+    Snprintf(buf, sizeof buf, "NetHack Modern Rebalance %s%s", r->tag,
              r->newer ? " is out" : "");
     add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_BOLD, NO_COLOR, buf,
              MENU_ITEMFLAGS_NONE);
@@ -3801,7 +3801,7 @@ fxv_update_news(void)
     } else if (what == 3) {
         fxu_update_start();
         if (playing)
-            pline("NetHack Modern %s is downloading; it will install when"
+            pline("NetHack Modern Rebalance %s is downloading; it will install when"
                   " you're back at the title screen.",
                   r->tag);
     }
@@ -3830,12 +3830,12 @@ fxv_update_check_now(void)
     }
     asking = FALSE;
     if (!(r = fxu_get()) || !r->reached)
-        pline("NetHack Modern couldn't reach GitHub to look for a newer"
+        pline("NetHack Modern Rebalance couldn't reach GitHub to look for a newer"
               " version.");
     else if (r->newer)
         (void) fxv_update_news();
     else
-        pline("This is the latest NetHack Modern (v%s).",
+        pline("This is the latest NetHack Modern Rebalance (v%s).",
               MODERN_VERSION_STRING);
 }
 

@@ -343,7 +343,7 @@ cfg_remember_option(const char *name, const char *setting)
     }
     if (olen == 0) { /* a new file: say what it is */
         static const char hdr[] =
-            "# NetHack Modern: settings changed from NetHackW's menus.\n"
+            "# NetHack Modern Rebalance: settings changed from NetHackW's menus.\n"
             "# Read after your own config file, so these win.  Delete a\n"
             "# line (or the file) to go back to your own settings.\n";
 

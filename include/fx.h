@@ -18,6 +18,10 @@
 /* the NetHack Modern release, shown on the title screen and in About */
 #define MODERN_VERSION_STRING "0.3.4"
 
+/* the tag of the rules fork merged into this build, shown after the
+   NetHack version on the title screen; update it with each merge */
+#define REBALANCE_TAG "playtest-1"
+
 /* one-shot events */
 enum fx_event_type {
     FXE_DAMAGE = 1, /* target lost 'amount' HP */

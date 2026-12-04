@@ -8,12 +8,12 @@
 
     Takes everything in vsbinary except test output (fxlog.txt and
     friends), adds the current README.md and Guidebook (.pdf and .txt)
-    straight from the repo, puts it all under a top-level "NethackModernW"
+    straight from the repo, puts it all under a top-level "NethackModernRebalanceW"
     folder, and writes
-    <repo>\vspackage\NetHackModern-v<version>-windows-x64.zip, where
+    <repo>\vspackage\NetHackModernRebalance-v<version>-windows-x64.zip, where
     <version> is MODERN_VERSION_STRING in include\fx.h (for example
     v0.3.0). The name matches the Linux build's,
-    NetHackModern-v<version>-x86_64.AppImage.
+    NetHackModernRebalance-v<version>-x86_64.AppImage.
 
     Files taken from the repo replace any same-named copy in vsbinary, so
     the zip always has the latest docs even if vsbinary is stale.
@@ -40,8 +40,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $Repo = (Resolve-Path $Repo).Path
-$folderName = 'NethackModernW'          # the folder inside the zip
-$zipBase = 'NetHackModern'              # the zip: <base>-<version>-<platform>.zip
+$folderName = 'NethackModernRebalanceW'          # the folder inside the zip
+$zipBase = 'NetHackModernRebalance'              # the zip: <base>-<version>-<platform>.zip
 $platform = 'windows-x64'
 
 # Files copied from the repo itself: name in the zip -> path in the repo.

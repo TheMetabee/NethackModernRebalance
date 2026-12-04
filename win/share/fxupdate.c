@@ -73,7 +73,7 @@
 
 static char fxu_dir[1024];    /* where the state file goes, or "" */
 static char fxu_ver[40];      /* this game's version */
-static char fxu_agent[80];    /* "NetHackModern/0.3.2" */
+static char fxu_agent[80];    /* "NetHackModernRebalance/0.3.2" */
 static char fxu_url[1024];    /* what to ask (NETHACK_UPDATE_URL) */
 static int fxu_testing;       /* it's NETHACK_UPDATE_URL: keep nothing */
 static char fxu_key[100];     /* the public key (a test's, in testing) */
@@ -654,9 +654,9 @@ static void
 fxu_asset_name(const char *tag, char *buf, size_t sz)
 {
 #ifdef _WIN32
-    snprintf(buf, sz, "NetHackModern-%s-windows-x64.zip", tag);
+    snprintf(buf, sz, "NetHackModernRebalance-%s-windows-x64.zip", tag);
 #else
-    snprintf(buf, sz, "NetHackModern-%s-x86_64.AppImage", tag);
+    snprintf(buf, sz, "NetHackModernRebalance-%s-x86_64.AppImage", tag);
 #endif
 }
 
@@ -1224,7 +1224,7 @@ fxu_state_write(const struct fxu_state *st)
         || !fxu_state_path(tmp, sizeof tmp, FXU_STATE_FILE ".new")
         || !(fp = fopen(tmp, "wb")))
         return;
-    fprintf(fp, "# NetHack Modern's update check; safe to delete\n");
+    fprintf(fp, "# NetHack Modern Rebalance's update check; safe to delete\n");
     fprintf(fp, "checked=%ld\nlatest=%s\nskip=%s\ntitle=%s\n"
             "dlsize=%ld\ndlsigned=%d\nnotes:\n%s",
             st->checked, st->latest, st->skip, st->title, st->dl_size,
@@ -1333,7 +1333,7 @@ fxu_init(const char *statedir, const char *version)
 {
     fxu_copy(fxu_dir, sizeof fxu_dir, statedir ? statedir : "");
     fxu_copy(fxu_ver, sizeof fxu_ver, version);
-    snprintf(fxu_agent, sizeof fxu_agent, "NetHackModern/%s", fxu_ver);
+    snprintf(fxu_agent, sizeof fxu_agent, "NetHackModernRebalance/%s", fxu_ver);
     /* testing from the start: a download waiting from a test isn't one
        for a normal game (see fxu_workdir) */
     {
@@ -1575,7 +1575,7 @@ fxu_job_fetch(const char *path)
 
 #ifdef _WIN32
 
-#define FXU_ZIP_TOP "NethackModernW"   /* the folder inside the zip */
+#define FXU_ZIP_TOP "NethackModernRebalanceW"   /* the folder inside the zip */
 #define FXU_OLD_LIST "nethackmodern-update-old.txt"
 #define FXU_WORK "NetHackModernRebalance-update" /* in the temp folder */
 
@@ -1834,7 +1834,7 @@ fxu_job_run(void)
     snprintf(probe, sizeof probe, "%s\\" FXU_ZIP_TOP "\\NetHackW.exe", unpack);
     if (!ok || !fxu_exists(probe)) {
         fxu_rmtree(unpack);
-        fxu_job_fail(ok ? "the download isn't a NetHack Modern release"
+        fxu_job_fail(ok ? "the download isn't a NetHack Modern Rebalance release"
                         : "it could not be unpacked");
         return;
     }

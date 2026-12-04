@@ -3,7 +3,7 @@
     NetHack Modern: sign the Windows release zip with minisign.
 
 .DESCRIPTION
-    Writes <zip>.minisig beside vspackage\NetHackModern-v<version>-windows-x64.zip
+    Writes <zip>.minisig beside vspackage\NetHackModernRebalance-v<version>-windows-x64.zip
     (made by make-release-zip.ps1). The game's updater installs a
     download only if its signature checks out against the public key built
     into the game, and only if the signature names that very file, so an
@@ -53,7 +53,7 @@ if (-not $File) {
         if (-not $m) { throw "No MODERN_VERSION_STRING in $fx; pass -Version." }
         $Version = 'v' + $m.Matches[0].Groups[1].Value
     }
-    $File = Join-Path $Repo ("vspackage\NetHackModern-{0}-windows-x64.zip" -f $Version)
+    $File = Join-Path $Repo ("vspackage\NetHackModernRebalance-{0}-windows-x64.zip" -f $Version)
 }
 if (-not (Test-Path $File)) { throw "Nothing to sign at $File; run make-release-zip.ps1 (or the package build) first." }
 $File = (Resolve-Path $File).Path
