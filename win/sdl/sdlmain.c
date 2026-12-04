@@ -7279,13 +7279,17 @@ sdl_update_inventory(int arg)
             page = max(1, sdl_inv_lines() - 1);
             sdl.dirty = TRUE;
             c = sdl_wait_key();
-            if (c == '>' || c == ' ' || c == MENU_NEXT_PAGE)
+            /* the player may have bound other keys to the menu commands */
+            int cmd = (c > 0 && c < 128) ? get_menu_key_cmd((char) c)
+                                         : MENUCMD_NONE;
+
+            if (c == '>' || c == ' ' || cmd == MENUCMD_NEXT_PAGE)
                 sdl.inv.first += page;
-            else if (c == '<' || c == MENU_PREVIOUS_PAGE)
+            else if (c == '<' || cmd == MENUCMD_PREVIOUS_PAGE)
                 sdl.inv.first -= page;
-            else if (c == '^' || c == MENU_FIRST_PAGE)
+            else if (c == '^' || cmd == MENUCMD_FIRST_PAGE)
                 sdl.inv.first = 0;
-            else if (c == '|' || c == MENU_LAST_PAGE)
+            else if (c == '|' || cmd == MENUCMD_LAST_PAGE)
                 sdl.inv.first = 10000; /* kept in range when drawn */
             sdl.inv.first = max(0, sdl.inv.first);
         } while (c != '\033' && c != '\n' && c != '\r');
