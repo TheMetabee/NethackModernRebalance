@@ -631,7 +631,7 @@ fx_spell(x, y, spell_or_zap_type)
 ## Changes to NetHack's own files
 
 The gameplay changes come from the `rebalance-toward-3.6` branch of
-[this NetHack fork](https://github.com/TheMetabee/NetHack), based on
+[this NetHack fork](https://github.com/TheMetabee/NetHack-Rebalance), based on
 upstream commit `d418ff5ff`. The git history records each change and its
 date. When that branch gets a new tag, merge it here and update
 `REBALANCE_TAG` in `include/fx.h`.
