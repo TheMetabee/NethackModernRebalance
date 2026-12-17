@@ -16,7 +16,7 @@
 #define FX_H
 
 /* the NetHack Modern release, shown on the title screen and in About */
-#define MODERN_VERSION_STRING "0.3.4"
+#define MODERN_VERSION_STRING "0.3.5"
 
 /* the tag of the rules fork merged into this build, shown after the
    NetHack version on the title screen; update it with each merge */
