@@ -99,9 +99,7 @@ on_msg(struct obj *otmp)
 }
 
 /* putting on or taking off an item which confers stealth;
-   give feedback and discover it iff stealth state is changing;
-   stealth is blocked by riding unless hero+steed fly (handled with
-   BStealth by mount and dismount routines) */
+   give feedback and discover it iff stealth state is changing */
 staticfn
 void
 toggle_stealth(

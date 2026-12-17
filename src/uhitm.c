@@ -464,7 +464,7 @@ do_attack(struct monst *mtmp)
         if (!u_wield_art(ART_STORMBRINGER)) {
             /* There are some additional considerations: this won't work
              * if in a shop or Punished or you miss a random roll or
-             * if you can walk thru walls and your pet cannot (KAA) or
+             * if you can walk through walls and your pet cannot (KAA) or
              * if your pet is a long worm with a tail.
              * There's also a chance of displacing a "frozen" monster:
              * sleeping monsters might magically walk in their sleep.
@@ -4554,7 +4554,6 @@ mhitm_ad_dgst(
             SetVoice(magr, 0, 80, 0);
             verbalize("Burrrrp!");
         }
-        wake_nearto(magr->mx, magr->my, 2 * 2); /* Burrrrp! */
         mhm->damage = mdef->mhp;
         /* Use up amulet of life saving */
         if ((obj = mlifesaver(mdef)) != 0)
@@ -4946,7 +4945,6 @@ explum(struct monst *mdef, struct attack *mattk)
     default:
         break;
     }
-    wake_nearto(u.ux, u.uy, 7 * 7); /* same radius as exploding monster */
     return M_ATTK_HIT;
 }
 

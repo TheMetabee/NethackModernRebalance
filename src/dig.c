@@ -354,7 +354,6 @@ dig(void)
             Soundeffect(se_bang_weapon_side, 100);
             pline("Bang!  You hit with the broad side of %s!",
                   the(xname(uwep)));
-            wake_nearby(FALSE);
             break;
         default:
             Your("swing misses its mark.");
@@ -566,7 +565,6 @@ dig(void)
 
         if (!gd.did_dig_msg) {
             You("hit the %s with all your might.", d_target[dig_target]);
-            wake_nearby(FALSE);
             gd.did_dig_msg = TRUE;
         }
     }
@@ -732,8 +730,6 @@ digactualhole(coordxy x, coordxy y, struct monst *madeby, int ttyp)
             pay_for_damage("ruin", FALSE);
         else
             add_damage(x, y, heros_fault ? SHOP_PIT_COST : 0L);
-        if (madeby_u)
-            wake_nearby(FALSE);
         /* in case we're digging down while encased in solid rock
            which is blocking levitation or flight */
         switch_terrain();
@@ -958,7 +954,6 @@ dighole(boolean pit_only, boolean by_magic, coord *cc)
              */
             Soundeffect(se_kadoom_boulder_falls_in, 60);
             pline("KADOOM!  The boulder falls in!");
-            wake_nearby(FALSE);
             (void) delfloortrap(ttmp);
         }
         delobj(boulder_here);
@@ -1251,7 +1246,6 @@ use_pick_axe2(struct obj *obj)
                     if (vibrate)
                         losehp(Maybe_Adjust_Phys(2, STRANGE_OBJECT), "axing a hard object",
                                KILLED_BY);
-                    wake_nearby(FALSE);
                 } else {
                     /* using a pick but dig_target is DIGTYPE_UNDIGGABLE
                        and there is at least one boulder or statue or both

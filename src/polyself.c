@@ -140,7 +140,7 @@ set_uasmon(void)
 
     /* whether the player is flying/floating depends on their steed,
        which won't be known during the restore process: but BFlying
-       and BStealth should be set correctly already in that case, so
+       should be set correctly already in that case, so
        there's nothing to do */
     if (!program_state.restoring)
         float_vs_flight(); /* maybe toggle (BFlying & I_SPECIAL) */
@@ -175,21 +175,7 @@ float_vs_flight(void)
     else
         BLevitation &= ~I_SPECIAL;
 
-    /* riding blocks stealth unless hero+steed fly, so a change in flying
-       might cause a change in stealth */
-    steed_vs_stealth();
-
     disp.botl = TRUE;
-}
-
-/* riding blocks stealth unless hero+steed fly */
-void
-steed_vs_stealth(void)
-{
-    if (u.usteed && !Flying && !Levitation)
-        BStealth |= FROMOUTSIDE;
-    else
-        BStealth &= ~FROMOUTSIDE;
 }
 
 /* for changing into form that's immune to strangulation */

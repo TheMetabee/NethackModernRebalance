@@ -1667,13 +1667,8 @@ attributes_enlightenment(
         you_are("visible", from_what(-INVIS));
     if (Displaced)
         you_are("displaced", from_what(DISPLACED));
-    if (Stealth) {
+    if (Stealth)
         you_are("stealthy", from_what(STEALTH));
-    } else if (BStealth && (HStealth || EStealth)) {
-        Sprintf(buf, " stealthy%s",
-                (BStealth == FROMOUTSIDE) ? " if not mounted" : "");
-        enl_msg(You_, "would be", "would have been", buf, "");
-    }
     if (Aggravate_monster)
         enl_msg("You aggravate", "", "d", " monsters",
                 from_what(AGGRAVATE_MONSTER));
@@ -2205,11 +2200,11 @@ show_conduct(int final)
             Sprintf(eos(buf), "for %s)",
                     (u.uconduct.wisharti == 1L) ? "an artifact"
                                                 : "artifacts");
-            if (u.uconduct.failed_wishes) {
-                Sprintf(eos(buf), ", %ld failed wish%s",
-                        u.uconduct.failed_wishes,
-                        (u.uconduct.failed_wishes > 1L) ? "es" : "");
-            }
+        }
+        if (u.uconduct.failed_wishes) {
+            Sprintf(eos(buf), ", %ld failed wish%s",
+                    u.uconduct.failed_wishes,
+                    (u.uconduct.failed_wishes > 1L) ? "es" : "");
         }
         you_have_X(buf);
 

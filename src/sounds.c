@@ -323,7 +323,6 @@ dosounds(void)
                 "the chime of a cash register.", "Neiman and Marcus arguing!",
             };
             You_hear1(shop_msg[rn2(2) + hallu]);
-            noisy_shop(sroom);
         }
         return;
     }
@@ -960,7 +959,6 @@ domonnoise(struct monst *mtmp)
     case MS_TRUMPET:
         Soundeffect(se_elephant_trumpet, 60);
         pline_msg = "trumpets!";
-        wake_nearto(mtmp->mx, mtmp->my, 11 * 11);
         break;
     case MS_SHRIEK:
         Soundeffect(se_shriek, 60);

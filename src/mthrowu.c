@@ -1435,7 +1435,6 @@ hit_bars(
     boolean nodissolve = (levl[barsx][barsy].wall_info & W_NONDIGGABLE) != 0,
             your_fault = (breakflags & BRK_BY_HERO) != 0,
             melee_attk = (breakflags & BRK_MELEE) != 0;
-    int noise = 0;
 
     if (your_fault
         ? hero_breaks(otmp, objx, objy, breakflags)
@@ -1477,9 +1476,6 @@ hit_bars(
             pline("%s!", barsounds[bsindx]);
             nhUse(se[bsindx]);
         }
-        if (!(harmless_missile(otmp) || is_flimsy(otmp)))
-            noise = 4 * 4;
-
         if (your_fault && (otmp->otyp == WAR_HAMMER
                            || otmp->otyp == HEAVY_IRON_BALL)) {
             /* iron ball isn't a weapon or wep-tool so doesn't use obj->spe;
@@ -1495,12 +1491,8 @@ hit_bars(
             if (!rn2(max(2, chance))) {
                 You("break the bars apart!");
                 dissolve_bars(barsx, barsy);
-                noise = noise * 2;
             }
         }
-
-        if (noise)
-            wake_nearto(barsx, barsy, noise);
     }
 }
 

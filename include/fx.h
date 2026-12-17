@@ -20,7 +20,7 @@
 
 /* the tag of the rules fork merged into this build, shown after the
    NetHack version on the title screen; update it with each merge */
-#define REBALANCE_TAG "playtest-1"
+#define REBALANCE_TAG "playtest-2"
 
 /* one-shot events */
 enum fx_event_type {

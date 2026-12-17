@@ -493,9 +493,6 @@ moverock_core(coordxy sx, coordxy sy)
             /* at this point the boulder should be able to move (though
                potentially into something like a trap, pool, or lava) */
 
-            /* rumbling disturbs buried zombies */
-            disturb_buried_zombies(sx, sy);
-
             if (ttmp) {
                 int newlev = 0; /* lint suppression */
                 d_level dest;
@@ -1787,36 +1784,6 @@ notice_all_mons(boolean reset)
     }
 }
 
-/* maybe disturb buried zombies when an object is dropped or thrown nearby */
-void
-impact_disturbs_zombies(struct obj *obj, boolean violent)
-{
-    /* if object won't make a noticeable impact, let buried zombies rest */
-    if (obj->owt < (violent ? 10U : 100U) || is_flimsy(obj))
-        return;
-
-    disturb_buried_zombies(obj->ox, obj->oy);
-}
-
-/* reduce zombification timeout of buried zombies around px, py */
-void
-disturb_buried_zombies(coordxy x, coordxy y)
-{
-    struct obj *otmp;
-    long t;
-
-    for (otmp = svl.level.buriedobjlist; otmp; otmp = otmp->nobj) {
-        if (otmp->otyp == CORPSE && otmp->timed
-            && otmp->ox >= x - 1 && otmp->ox <= x + 1
-            && otmp->oy >= y - 1 && otmp->oy <= y + 1
-            && (t = peek_timer(ZOMBIFY_MON, obj_to_any(otmp))) > 0) {
-            t = stop_timer(ZOMBIFY_MON, obj_to_any(otmp));
-            (void) start_timer(max(1, (t*2/3)), TIMER_OBJECT,
-                               ZOMBIFY_MON, obj_to_any(otmp));
-        }
-    }
-}
-
 /* return an appropriate locomotion word for hero */
 const char *
 u_locomotion(const char *def)
@@ -2951,11 +2918,6 @@ domove_core(void)
                 || IS_FURNITURE(tmpr->typ))
                 nomul(0);
     }
-
-    /* your tread on the ground may disturb the slumber of nearby zombies */
-    if (!Levitation && !Flying && !Stealth
-        && gy.youmonst.data->cwt >= (WT_ELF / 2))
-        disturb_buried_zombies(u.ux, u.uy);
 
     if (hides_under(gy.youmonst.data) || gy.youmonst.data->mlet == S_EEL
         || u.dx || u.dy)

@@ -1200,8 +1200,10 @@ m_calcdistress(struct monst *mtmp)
     /* gradually time out temporary problems */
     if (mtmp->mblinded && !--mtmp->mblinded)
         mtmp->mcansee = 1;
-    if (mtmp->mfrozen && !--mtmp->mfrozen)
+    if (mtmp->mfrozen && !--mtmp->mfrozen) {
         mtmp->mcanmove = 1;
+        mtmp->mtimed_sleep = 0;
+    }
     if (mtmp->mfleetim && !--mtmp->mfleetim)
         mtmp->mflee = 0;
 
@@ -1903,7 +1905,7 @@ mpickstuff(struct monst *mtmp)
                 /* call distant_name() for its possible side-effects even
                    if the result won't be printed; do it before the extract
                    from floor and subsequent pickup by mtmp */
-                char *otmpname = distant_name(otmp, doname);
+                char *otmpname = distant_name(otmp3, doname);
 
                 if (flags.verbose)
                     pline_mon(mtmp, "%s picks up %s.",
@@ -4351,8 +4353,6 @@ wake_msg(struct monst *mtmp, boolean interesting)
 void
 wakeup(struct monst *mtmp, boolean via_attack)
 {
-    boolean was_sleeping = mtmp->msleeping;
-
     wake_msg(mtmp, via_attack);
     mtmp->msleeping = 0;
     if (M_AP_TYPE(mtmp) != M_AP_NOTHING) {
@@ -4369,8 +4369,6 @@ wakeup(struct monst *mtmp, boolean via_attack)
     if (via_attack) {
         boolean was_peaceful = mtmp->mpeaceful;
 
-        if (was_sleeping)
-            growl(mtmp);
         setmangry(mtmp, TRUE);
         if (was_peaceful) {
             if (mtmp->ispriest && *in_rooms(mtmp->mx, mtmp->my, TEMPLE))
@@ -4414,7 +4412,6 @@ wake_nearto_core(coordxy x, coordxy y, int distance, boolean petcall)
             }
         }
     }
-    disturb_buried_zombies(x, y);
 }
 
 void

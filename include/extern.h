@@ -1236,8 +1236,6 @@ extern int wiz_debug_cmd_traveldisplay(void);
 extern boolean u_rooted(void);
 extern void notice_mon(struct monst *) NONNULLARG1;
 extern void notice_all_mons(boolean);
-extern void impact_disturbs_zombies(struct obj *, boolean) NONNULLARG1;
-extern void disturb_buried_zombies(coordxy, coordxy);
 extern boolean u_maybe_impaired(void);
 extern const char *u_locomotion(const char *) NONNULLARG1;
 extern boolean handle_tip(int);
@@ -1467,6 +1465,7 @@ extern boolean picking_at(coordxy, coordxy);
 extern void breakchestlock(struct obj *, boolean) NONNULLARG1;
 extern void reset_pick(void);
 extern void maybe_reset_pick(struct obj *);
+extern void maybe_reset_magic_key(struct obj *) NONNULLARG1;
 extern struct obj *autokey(boolean);
 extern int pick_lock(struct obj *, coordxy, coordxy, struct obj *);
 extern boolean u_have_forceable_weapon(void);
@@ -2289,6 +2288,7 @@ extern char *yname(struct obj *) NONNULL NONNULLARG1;
 extern char *Yname2(struct obj *) NONNULL NONNULLARG1;
 extern char *ysimple_name(struct obj *) NONNULL NONNULLARG1;
 extern char *Ysimple_name2(struct obj *) NONNULL NONNULLARG1;
+extern char *my_your_name(struct obj *obj) NONNULL NONNULLARG1;
 extern char *simpleonames(struct obj *) NONNULL NONNULLARG1;
 extern char *ansimpleoname(struct obj *) NONNULL NONNULLARG1;
 extern char *thesimpleoname(struct obj *) NONNULL NONNULLARG1;
@@ -2543,7 +2543,6 @@ extern void nhassert_failed(const char *, const char *, int);
 
 extern void set_uasmon(void);
 extern void float_vs_flight(void);
-extern void steed_vs_stealth(void);
 extern void change_sex(void);
 extern void livelog_newform(boolean, int, int);
 extern void polyself(int);
@@ -3024,12 +3023,12 @@ extern boolean block_door(coordxy, coordxy);
 extern boolean block_entry(coordxy, coordxy);
 extern char *shk_your(char *, struct obj *) NONNULLPTRS;
 extern char *Shk_Your(char *, struct obj *) NONNULLPTRS;
+extern char *my_your(char *, struct obj *) NONNULLPTRS;
 extern void globby_bill_fixup(struct obj *, struct obj *) NONNULLARG12;
 /*extern void globby_donation(struct obj *, struct obj *); */
 extern void credit_report(struct monst *shkp, int idx,
                           boolean silent) NONNULLARG1;
 extern void use_unpaid_trapobj(struct obj *, coordxy, coordxy) NONNULLARG1;
-extern void noisy_shop(struct mkroom *);
 extern const char *says(void);
 
 

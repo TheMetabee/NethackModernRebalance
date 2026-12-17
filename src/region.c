@@ -1118,7 +1118,6 @@ inside_gas_cloud(genericptr_t p1, genericptr_t p2)
             pline("%s is burning your %s!", Something,
                   makeplural(body_part(LUNG)));
             You("cough and spit blood!");
-            wake_nearto(u.ux, u.uy, 2);
             dam = Maybe_Adjust_Phys(rnd(dam) + 5, STRANGE_OBJECT);
             if (Half_gas_damage) /* worn towel */
                 dam = (dam + 1) / 2;
@@ -1127,7 +1126,6 @@ inside_gas_cloud(genericptr_t p1, genericptr_t p2)
             return FALSE;
         } else {
             You("cough!");
-            wake_nearto(u.ux, u.uy, 2);
             monstseesu(M_SEEN_POISON);
             return FALSE;
         }
@@ -1139,7 +1137,6 @@ inside_gas_cloud(genericptr_t p1, genericptr_t p2)
                 if (cansee(mtmp->mx, mtmp->my)
                     || (distu(mtmp->mx, mtmp->my) < 8))
                     pline("%s coughs!", Monnam(mtmp));
-                wake_nearto(mtmp->mx, mtmp->my, 2);
             }
             if (heros_fault(reg))
                 setmangry(mtmp, TRUE);

@@ -27,7 +27,7 @@ It comes in two windows that look and play alike:
 The console `NetHack.exe` has the gameplay changes too.
 
 The title screen shows the NetHack version the build is based on and the
-tag of the rules in it, such as `playtest-1`.
+tag of the rules in it, such as `playtest-2`.
 
 **Not an official release.** This is a variant for playtesting. It is not
 made, supported or endorsed by the NetHack DevTeam. Please report
@@ -66,7 +66,8 @@ These are the differences from NetHack 5.0.
 - Riders, shopkeepers, priests and quest leaders cannot break boulders.
 - Monsters with nowhere to move do not use escape items.
 - Spellcasters choose spells as in 3.6.7, which means fewer summonings.
-  What each spell does is unchanged from 5.0.
+  Summoning monsters or insects has no extra cooldown, and insects arrive
+  in 3.6.7 numbers. Other spell effects are as in 5.0.
 - Monsters do not loot containers or go out of their way to take them.
 - Conflict works while you are invisible. The charisma check remains.
 - Exploding spheres have their 3.6.7 effects but keep the 3x3 blast.
@@ -82,6 +83,19 @@ These are the differences from NetHack 5.0.
 - Excalibur is as easy to get for non-Knights as for Knights.
 - No early supply chests or guaranteed food on the Mines branch level.
 - Potion odds and prices are those of 3.6.7.
+- Riding does not cancel stealth, and a ring of stealth does not stop you
+  leaving tracks, both as in 3.6.7. Roles gain stealth at the same levels
+  as in 5.0.
+
+**Noise and waking**
+
+- A sleeping monster that you attack does not growl as it wakes.
+- Other noises added since 3.6.7 keep their messages but wake nothing:
+  cursing, howling, trumpeting, burping, coughing, most digging and the
+  like. Walking or dropping things near buried corpses does not hurry them
+  into zombies.
+- Noises that 3.6.7 already had can still wake monsters, such as exploding
+  lights, kicks, squeaky boards and explosions.
 
 **Levels and display**
 
@@ -632,7 +646,7 @@ fx_spell(x, y, spell_or_zap_type)
 
 The gameplay changes come from the `rebalance-toward-3.6` branch of
 [this NetHack fork](https://github.com/TheMetabee/NetHack-Rebalance), based on
-upstream commit `d418ff5ff`. The git history records each change and its
+upstream commit `9485dd9df`. The git history records each change and its
 date. When that branch gets a new tag, merge it here and update
 `REBALANCE_TAG` in `include/fx.h`.
 

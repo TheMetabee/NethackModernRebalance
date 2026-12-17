@@ -370,13 +370,6 @@ mount_steed(
     if (uwep && is_pole(uwep))
         gu.unweapon = FALSE;
     u.usteed = mtmp;
-    {
-        boolean was_stealthy = Stealth != 0;
-
-        steed_vs_stealth();
-        if (was_stealthy && !Stealth)
-            You("aren't stealthy anymore.");
-    }
     remove_monster(mtmp->mx, mtmp->my);
     teleds(mtmp->mx, mtmp->my, TELEDS_ALLOW_DRAG);
     disp.botl = TRUE;
@@ -659,13 +652,6 @@ dismount_steed(
     /* Release the steed */
     u.usteed = (struct monst *) NULL;
     u.ugallop = 0L;
-    {
-        boolean was_stealthy = Stealth != 0;
-
-        steed_vs_stealth();
-        if (Stealth && !was_stealthy)
-            You("seem less noisy now.");
-    }
 
     if (u.utraptype == TT_BEARTRAP
         || u.utraptype == TT_PIT
@@ -868,9 +854,6 @@ poly_steed(
         if (oldshape != steed->data)
             (void) strsubst(buf, "your ", "your new ");
         You("adjust yourself in the saddle on %s.", buf);
-
-        /* riding blocks stealth unless hero+steed fly */
-        steed_vs_stealth();
     }
 }
 
